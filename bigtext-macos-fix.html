@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigText 双击打开修复（macOS）</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --paper:#FAF8F4;
+    --paper-2:#F4EFE6;
+    --ink:#2A2620;
+    --ink-soft:#4A443B;
+    --muted:#7A7166;
+    --line:#E3DCCF;
+    --rust:#B4471D;
+    --rust-deep:#8C3413;
+    --rust-soft:#F6EAE0;
+    --code-bg:#26211B;
+    --code-ink:#EDE5D8;
+    --code-muted:#9A8E7C;
+    --code-rust:#E8925C;
+    --code-green:#A9BE8C;
+    --ok:#3F7A4E;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.78;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:#E9C7B2;}
+
+  /* ---------- 布局 ---------- */
+  .shell{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+    display:grid;
+    grid-template-columns:190px minmax(0,760px);
+    gap:64px;
+  }
+  .toc{
+    position:sticky;
+    top:0;
+    align-self:start;
+    padding-top:56px;
+    max-height:100vh;
+    overflow:auto;
+  }
+  .toc .brand{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--rust);
+    text-decoration:none;
+    display:block;
+    margin-bottom:28px;
+  }
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:toc;}
+  .toc li{counter-increment:toc;margin:0;}
+  .toc a{
+    display:flex;
+    gap:10px;
+    padding:7px 0;
+    color:var(--muted);
+    text-decoration:none;
+    font-size:13.5px;
+    line-height:1.5;
+    border-left:2px solid transparent;
+    margin-left:-12px;
+    padding-left:10px;
+    transition:color .15s,border-color .15s;
+  }
+  .toc a::before{
+    content:counter(toc,decimal-leading-zero);
+    font-family:var(--mono);
+    font-size:11px;
+    color:#B7AFA2;
+    padding-top:2px;
+  }
+  .toc a:hover{color:var(--rust);}
+  .toc a.active{color:var(--rust-deep);border-left-color:var(--rust);font-weight:600;}
+
+  main{min-width:0;padding:48px 0 80px;}
+
+  .toc-mobile{display:none;}
+
+  /* ---------- 页头 ---------- */
+  header.doc-head{
+    border-bottom:1px solid var(--line);
+    padding-bottom:36px;
+    margin-bottom:44px;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--muted);
+    margin:0 0 18px;
+  }
+  h1{
+    font-size:34px;
+    line-height:1.3;
+    letter-spacing:-.01em;
+    margin:0 0 16px;
+    font-weight:750;
+  }
+  h1 .rust-dot{color:var(--rust);}
+  .lede{
+    margin:0 0 22px;
+    font-size:16.5px;
+    color:var(--ink-soft);
+    max-width:42em;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.05em;
+    padding:3px 10px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    color:var(--muted);
+    background:var(--paper);
+  }
+  .tag.solid{background:var(--rust-soft);border-color:#EBCFBA;color:var(--rust-deep);}
+
+  /* ---------- 正文 ---------- */
+  section{margin:0 0 52px;scroll-margin-top:24px;}
+  h2{
+    font-size:23px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    margin:0 0 20px;
+    padding-top:8px;
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+  }
+  h2 .n{
+    font-family:var(--mono);
+    font-size:13px;
+    font-weight:500;
+    color:var(--rust);
+  }
+  h3{font-size:17px;margin:0 0 10px;font-weight:650;}
+  p{margin:0 0 16px;}
+  a{color:var(--rust-deep);text-underline-offset:3px;text-decoration-thickness:1px;}
+  a:hover{color:var(--rust);}
+  code{
+    font-family:var(--mono);
+    font-size:.86em;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:.1em .4em;
+    color:var(--rust-deep);
+    word-break:break-word;
+  }
+  strong{font-weight:650;color:var(--ink);}
+  ul,ol.plain{margin:0 0 8px;padding-left:1.3em;}
+  li{margin:0 0 10px;}
+  li::marker{color:var(--rust);}
+
+  .lead-quote{
+    border-left:3px solid var(--rust);
+    background:linear-gradient(90deg,var(--rust-soft),transparent 70%);
+    padding:18px 22px;
+    margin:0 0 8px;
+    border-radius:0 8px 8px 0;
+  }
+  .lead-quote p:last-child{margin-bottom:0;}
+
+  /* 原因分层卡片 */
+  .cause{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px 24px;
+    margin:0 0 16px;
+    background:#FDFCFA;
+  }
+  .cause .cause-head{
+    display:flex;gap:12px;align-items:baseline;
+    margin-bottom:10px;
+  }
+  .cause .num{
+    flex:none;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--rust);
+    color:#fff;
+    font-family:var(--mono);
+    font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+    transform:translateY(2px);
+  }
+  .cause p:last-child{margin-bottom:0;}
+
+  /* 流程图 */
+  .flow-wrap{
+    margin:24px 0 4px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#FDFCFA;
+    padding:22px 18px;
+  }
+  .flow{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:stretch;
+    gap:6px;
+    padding:4px 2px 10px;
+  }
+  .node{
+    flex:0 0 calc(22% - 18px);
+    min-width:0;
+    border:1px solid #DCCDB8;
+    background:var(--paper);
+    border-radius:9px;
+    padding:11px 8px 10px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:3px;
+  }
+  .node .ico{
+    height:24px;
+    display:flex;justify-content:center;align-items:center;
+    margin-bottom:2px;
+  }
+  .node .t{font-size:12.5px;font-weight:600;line-height:1.4;}
+  .node .s{font-family:var(--mono);font-size:10px;color:var(--muted);}
+  .node.key{
+    border-color:var(--rust);
+    background:var(--rust-soft);
+    box-shadow:0 1px 0 #EBD3C0;
+  }
+  .node.key .t{color:var(--rust-deep);}
+  .arrow{
+    flex:0 0 22px;
+    display:flex;align-items:center;justify-content:center;
+    color:#C3A68B;
+  }
+  .arrow-down{
+    flex-basis:100%;
+    padding:2px 0;
+    transform:rotate(90deg);
+  }
+  .flow-note{
+    margin:6px 2px 0;
+    font-size:12.5px;
+    color:var(--muted);
+    font-family:var(--mono);
+  }
+
+  /* 代码块 */
+  .preblock{margin:18px 0 8px;}
+  .preblock .pre-head{
+    display:flex;justify-content:space-between;align-items:center;
+    background:#322C24;
+    border:1px solid #3A342B;
+    border-bottom:none;
+    border-radius:9px 9px 0 0;
+    padding:8px 14px;
+  }
+  .preblock .pre-title{
+    font-family:var(--mono);font-size:11.5px;color:var(--code-muted);letter-spacing:.04em;
+  }
+  .copy-btn{
+    font-family:var(--mono);font-size:11px;
+    color:var(--code-muted);
+    background:transparent;
+    border:1px solid #4A4338;
+    border-radius:5px;
+    padding:2px 9px;
+    cursor:pointer;
+    line-height:1.6;
+    transition:color .15s,border-color .15s;
+  }
+  .copy-btn:hover{color:var(--code-ink);border-color:#6B6150;}
+  .copy-btn.ok{color:var(--code-green);border-color:var(--code-green);}
+  pre{
+    margin:0;
+    background:var(--code-bg);
+    color:var(--code-ink);
+    border-radius:0 0 9px 9px;
+    padding:18px 20px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  pre code{
+    background:none;border:none;padding:0;
+    color:inherit;font-size:13px;line-height:1.75;
+    white-space:pre;
+    word-break:normal;
+    display:block;
+  }
+  .cmt{color:var(--code-muted);}
+  .stepmark{
+    color:var(--code-rust);
+    font-weight:600;
+  }
+  .prereq{
+    background:var(--paper-2);
+    border:1px dashed #D2C7B2;
+    border-radius:8px;
+    padding:12px 16px;
+    font-size:14.5px;
+    margin:0 0 4px;
+    color:var(--ink-soft);
+  }
+  .prereq code{background:var(--paper);}
+
+  /* 验证清单 */
+  .checklist{
+    list-style:none;
+    padding:0;margin:0;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    background:#FDFCFA;
+  }
+  .checklist li{
+    margin:0;
+    padding:14px 18px 14px 50px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist li::before{
+    content:"";
+    position:absolute;
+    left:18px;top:17px;
+    width:16px;height:16px;
+    border:1.5px solid #B8A98F;
+    border-radius:5px;
+    background:var(--paper);
+  }
+  .checklist li::after{
+    content:"";
+    position:absolute;
+    left:22.5px;top:19px;
+    width:7px;height:4px;
+    border-left:1.8px solid var(--ok);
+    border-bottom:1.8px solid var(--ok);
+    transform:rotate(-45deg);
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    margin-top:20px;
+    padding-top:18px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted);
+    text-align:center;
+  }
+
+  /* 滚动渐入：渐进增强，仅 JS 可用时隐藏；无 JS / 打印 / reduced-motion 下内容始终可见 */
+  html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;}
+  html.js .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    html.js .reveal{opacity:1;transform:none;transition:none;}
+  }
+  @media print{
+    html.js .reveal{opacity:1;transform:none;}
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:960px){
+    .shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:760px;}
+    .toc{display:none;}
+    main{padding-top:36px;}
+    .toc-mobile{
+      display:block;
+      margin-bottom:32px;
+    }
+    .toc-mobile summary{
+      cursor:pointer;
+      font-family:var(--mono);
+      font-size:12.5px;
+      color:var(--rust-deep);
+      list-style:none;
+      user-select:none;
+    }
+    .toc-mobile summary::-webkit-details-marker{display:none;}
+    .toc-mobile summary::before{content:"▸ ";}
+    .toc-mobile[open] summary::before{content:"▾ ";}
+    .toc-mobile ol{
+      list-style:none;margin:12px 0 0;padding:0;
+      border:1px solid var(--line);border-radius:10px;
+      overflow:hidden;background:#FDFCFA;
+    }
+    .toc-mobile a{
+      display:block;padding:10px 16px;
+      color:var(--ink-soft);text-decoration:none;
+      font-size:14px;border-bottom:1px solid var(--line);
+    }
+    .toc-mobile li:last-child a{border-bottom:none;}
+  }
+  @media (max-width:480px){
+    .shell{padding:0 18px;}
+    h1{font-size:26px;}
+    h2{font-size:20px;}
+    body{font-size:15.5px;}
+    pre{padding:14px 15px;}
+    pre code{font-size:12px;}
+    .cause{padding:18px 17px;}
+    .flow-wrap{padding:16px 12px;}
+    .flow{flex-direction:column;gap:8px;overflow-x:visible;padding-bottom:2px;}
+    .node{flex:none;}
+    .arrow{flex:none;transform:rotate(90deg);}
+    .arrow-down{flex-basis:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- 桌面端目录 -->
+  <nav class="toc" aria-label="页面目录">
+    <a class="brand" href="#top">~/bigtext-fix</a>
+    <ol>
+      <li><a href="#symptom">现象</a></li>
+      <li><a href="#cause">原因分析</a></li>
+      <li><a href="#fix">修复思路</a></li>
+      <li><a href="#install">安装步骤</a></li>
+      <li><a href="#notes">备注</a></li>
+      <li><a href="#verify">验证清单</a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+
+    <details class="toc-mobile">
+      <summary>目录</summary>
+      <ol>
+        <li><a href="#symptom">现象</a></li>
+        <li><a href="#cause">原因分析</a></li>
+        <li><a href="#fix">修复思路</a></li>
+        <li><a href="#install">新电脑安装步骤</a></li>
+        <li><a href="#notes">备注</a></li>
+        <li><a href="#verify">验证清单</a></li>
+      </ol>
+    </details>
+
+    <header class="doc-head reveal">
+      <p class="eyebrow">TROUBLESHOOTING / MACOS</p>
+      <h1>BigText 双击打开修复<span class="rust-dot">（</span>macOS<span class="rust-dot">）</span></h1>
+      <p class="lede">为 winit 应用收不到「打开文档」Apple Event 的问题加一个零侵入的 Opener 中转，让 csv/txt/json/xml 双击正常进 BigText，单实例自动转交。</p>
+      <div class="tags">
+        <span class="tag solid">macOS</span>
+        <span class="tag solid">Rust</span>
+        <span class="tag">Swift</span>
+        <span class="tag">LaunchServices</span>
+        <span class="tag">Gatekeeper</span>
+      </div>
+    </header>
+
+    <!-- 引言 -->
+    <section class="reveal">
+      <div class="lead-quote">
+        <p><a href="https://github.com/Erkinbek/bigtext" target="_blank" rel="noopener">BigText</a>（https://github.com/Erkinbek/bigtext）是用 Rust 编写的开源大文件文本编辑器与日志查看器，支持 Windows / Linux / macOS；不把整个文件读入内存即可打开、搜索、编辑 GB 级文本、日志、CSV 和 SQL dump，是 EmEditor / UltraEdit 的免费替代品。macOS 版未做 Apple 公证，且不处理系统「打开文档」事件，因此双击文件打不开——本文记录完整解决方案，供其他电脑安装时复用。</p>
+      </div>
+    </section>
+
+    <!-- 现象 -->
+    <section id="symptom" class="reveal">
+      <h2><span class="n">01</span>现象</h2>
+      <ul>
+        <li>双击 csv（或其他关联给 BigText 的 txt/log/json/xml）报错：<code>BigText cannot open files in the "Text" format.</code></li>
+        <li>首次安装的 BigText 双击文件时还可能弹：<code>Apple 无法验证"xxx.csv"是否包含可能危害 Mac 安全或泄漏隐私的恶意软件。</code></li>
+        <li>BigText 已在运行时双击文件，实例可能被重启、旧标签丢失，文件仍然没打开。</li>
+        <li>以下三种方式<strong>全部正常</strong>：拖拽文件到 BigText 窗口；应用内「文件 → 打开」；终端 <code>bigtext 文件</code>。</li>
+      </ul>
+    </section>
+
+    <!-- 原因分析 -->
+    <section id="cause" class="reveal">
+      <h2><span class="n">02</span>原因分析（两层）</h2>
+
+      <div class="cause">
+        <div class="cause-head">
+          <span class="num">1</span>
+          <h3>应用层（核心）：BigText 不处理 macOS 的「打开文档」事件。</h3>
+        </div>
+        <p>macOS 双击文件的链路是：Finder → LaunchServices → 找到/启动目标应用 → 向它发送 <code>odoc</code> Apple Event（AppKit 的 <code>application:openFiles:</code>），<strong>文件路径不是命令行参数</strong>。BigText 界面基于 winit/eframe，winit 的 application delegate 没有实现这个事件，AppKit 默认处理器就报「cannot open files in the "Text" format」——"Text" 正是 BigText 在 <code>Info.plist</code> 里声明的 <code>CFBundleTypeName</code>，路径根本没送达应用。而拖拽走的是 egui 的 drag &amp; drop 事件，应用内打开走 NSOpenPanel，命令行走 argv——这三条路 BigText 都实现了，所以都正常。这是 winit 生态的已知问题（winit issue #1751；Zed、wordcraft 等同类应用都踩过同一坑）。</p>
+      </div>
+
+      <div class="cause">
+        <div class="cause-head">
+          <span class="num">2</span>
+          <h3>Gatekeeper 层：未公证应用 × 带隔离标记的文件。</h3>
+        </div>
+        <p>BigText 是 adhoc 签名、未经 Apple 公证，从压缩包解压时还带 <code>com.apple.quarantine</code> 隔离标记；Chrome 下载的 csv 也会带隔离标记。「带隔离标记的文件 + 未公证应用」的组合会让 Gatekeeper 弹「Apple 无法验证…恶意软件」拦下打开动作。</p>
+      </div>
+    </section>
+
+    <!-- 修复思路 -->
+    <section id="fix" class="reveal">
+      <h2><span class="n">03</span>修复思路</h2>
+      <p>既然应用不接收 odoc 事件，就在中间放一个小助手（<strong>BigText Opener.app</strong>）接管双击：它用 AppKit 标准 API 接收文档事件，把路径转成 BigText 认识的方式——以文件为参数运行 <code>bigtext</code> 可执行文件。BigText 主程序自带单实例协议（<code>instance.lock</code> + 本地 TCP）：已有实例在运行就把文件转交给它（新标签、置前）后退出；没有实例就自己启动并打开文件。全程不改动 BigText 本体。</p>
+
+      <div class="flow-wrap" aria-label="修复链路示意图">
+        <div class="flow">
+          <div class="node">
+            <span class="ico" aria-hidden="true">
+              <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="#8C7A60" stroke-width="1.5"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Z"/></svg>
+            </span>
+            <span class="t">Finder 双击</span>
+            <span class="s">odoc event</span>
+          </div>
+          <div class="arrow" aria-hidden="true">
+            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7h19m0 0-5-4.5M20 7l-5 4.5"/></svg>
+          </div>
+          <div class="node key">
+            <span class="ico" aria-hidden="true">
+              <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="#B4471D" stroke-width="1.5"><path d="M12 2 3 7v8l9 5 9-5V7l-9-5Z"/><path d="m3 7 9 5 9-5M12 12v8"/></svg>
+            </span>
+            <span class="t">BigText Opener.app</span>
+            <span class="s">AppKit 中转</span>
+          </div>
+          <div class="arrow" aria-hidden="true">
+            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7h19m0 0-5-4.5M20 7l-5 4.5"/></svg>
+          </div>
+          <div class="node">
+            <span class="ico" aria-hidden="true">
+              <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="#8C7A60" stroke-width="1.5"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="m6.5 9 3 3-3 3M12 15h5"/></svg>
+            </span>
+            <span class="t">bigtext 可执行文件</span>
+            <span class="s">argv 传路径</span>
+          </div>
+          <div class="arrow" aria-hidden="true">
+            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7h19m0 0-5-4.5M20 7l-5 4.5"/></svg>
+          </div>
+          <div class="node">
+            <span class="ico" aria-hidden="true">
+              <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="#8C7A60" stroke-width="1.5"><circle cx="12" cy="11" r="8"/><path d="M12 7v4l3 2"/></svg>
+            </span>
+            <span class="t">单实例 TCP</span>
+            <span class="s">instance.lock</span>
+          </div>
+          <div class="arrow arrow-down" aria-hidden="true">
+            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7h19m0 0-5-4.5M20 7l-5 4.5"/></svg>
+          </div>
+          <div class="node">
+            <span class="ico" aria-hidden="true">
+              <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="#8C7A60" stroke-width="1.5"><path d="M4 4h16v12H4z"/><path d="M2 20h20"/></svg>
+            </span>
+            <span class="t">已有 / 新建实例</span>
+            <span class="s">新标签 · 置前</span>
+          </div>
+        </div>
+        <p class="flow-note"># 关键：Opener 只做事件转换，BigText 本体零改动</p>
+      </div>
+    </section>
+
+    <!-- 安装步骤 -->
+    <section id="install" class="reveal">
+      <h2><span class="n">04</span>新电脑安装步骤</h2>
+      <p class="prereq">前提：BigText 已安装在 <code>/Applications/BigText.app</code>；本机有 Xcode Command Line Tools（<code>swiftc</code>、<code>clang</code> 可用）。</p>
+
+      <div class="preblock">
+        <div class="pre-head">
+          <span class="pre-title">bash — install.sh</span>
+          <button class="copy-btn" type="button" data-copy="install-code">Copy</button>
+        </div>
+<pre><code id="install-code">cd bigtext-opener            <span class="cmt"># 本目录：main.swift / Info.plist / setdefault.c</span>
+
+<span class="stepmark"># 1. 解除 Gatekeeper 拦截</span>
+sudo xattr -dr com.apple.quarantine /Applications/BigText.app
+
+<span class="stepmark"># 2. 编译、组装、签名、安装</span>
+STAGE="build/BigText Opener.app"
+rm -rf build &amp;&amp; mkdir -p "$STAGE/Contents/MacOS" "$STAGE/Contents/Resources"
+swiftc -O main.swift -o "$STAGE/Contents/MacOS/opener"
+cp /Applications/BigText.app/Contents/Resources/bigtext.icns "$STAGE/Contents/Resources/bigtext.icns"
+cp Info.plist "$STAGE/Contents/Info.plist"
+codesign --force --sign - "$STAGE"
+rm -rf "/Applications/BigText Opener.app"
+cp -R "$STAGE" "/Applications/BigText Opener.app"
+
+<span class="stepmark"># 3. 注册并设为默认打开程序</span>
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "/Applications/BigText Opener.app"
+clang -framework CoreServices setdefault.c -o /tmp/setdefault &amp;&amp; /tmp/setdefault
+killall lsd   <span class="cmt"># 刷新 LaunchServices 缓存</span>
+
+<span class="stepmark"># 4. 验证：BigText 未运行时</span>
+open xxx.csv          <span class="cmt"># 应启动 BigText 并打开该文件</span>
+<span class="cmt"># BigText 已运行时再 open 另一个 csv，应新增标签并置前</span></code></pre>
+      </div>
+    </section>
+
+    <!-- 备注 -->
+    <section id="notes" class="reveal">
+      <h2><span class="n">05</span>备注</h2>
+      <ul>
+        <li>生效范围：csv、txt、json、xml 双击走 Opener → BigText；<code>log</code> 仍用系统「控制台」，需要改的话在 setdefault.c 里加一行。</li>
+        <li>旧文件仍弹「Apple 无法验证」时，把该文件也清一下隔离标记：<code>xattr -dr com.apple.quarantine 文件路径</code>。</li>
+        <li>升级 BigText 不影响 Opener；只有 BigText 搬离 <code>/Applications</code> 才需要改 <code>main.swift</code> 里的路径并重编译。</li>
+        <li>官方修复 odoc 后想回退：删除 <code>/Applications/BigText Opener.app</code>，把 csv 的「打开方式」改回 BigText 即可。</li>
+        <li>源文件说明：<code>main.swift</code>（Opener 逻辑）、<code>Info.plist</code>（bundle 声明）、<code>setdefault.c</code>（设置默认应用）。</li>
+      </ul>
+    </section>
+
+    <!-- 验证清单 -->
+    <section id="verify" class="reveal">
+      <h2><span class="n">06</span>验证清单</h2>
+      <ul class="checklist">
+        <li>BigText 未运行时双击 csv：应用启动并直接打开该文件。</li>
+        <li>BigText 已运行时再双击另一个 csv：新增标签并置前，旧标签不丢失。</li>
+        <li>不再出现 <code>BigText cannot open files in the "Text" format.</code> 报错。</li>
+        <li>不再弹「Apple 无法验证…恶意软件」的 Gatekeeper 拦截。</li>
+        <li>txt / json / xml 双击同样走 Opener → BigText 正常打开。</li>
+      </ul>
+    </section>
+
+    <footer>BigText macOS 双击修复指南 · 单文件技术文档</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Copy 按钮
+  document.querySelectorAll(".copy-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-copy");
+      var node=document.getElementById(id);
+      if(!node) return;
+      var text=node.innerText;
+      var done=function(){
+        btn.textContent="Copied";
+        btn.classList.add("ok");
+        setTimeout(function(){btn.textContent="Copy";btn.classList.remove("ok");},1600);
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      }else{fallback();}
+      function fallback(){
+        var ta=document.createElement("textarea");
+        ta.value=text;document.body.appendChild(ta);ta.select();
+        try{document.execCommand("copy");done();}catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // 滚动渐入
+  var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var targets=document.querySelectorAll(".reveal");
+  if(reduce||!("IntersectionObserver" in window)){
+    targets.forEach(function(el){el.classList.add("in");});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+      });
+    },{threshold:.08,rootMargin:"0px 0px -8% 0px"});
+    targets.forEach(function(el){io.observe(el);});
+  }
+
+  // 兜底：任何情况下（observer 漏触发 / webview 异常等）1.2s 后强制全部可见
+  setTimeout(function(){
+    document.querySelectorAll(".reveal:not(.in)").forEach(function(el){el.classList.add("in");});
+  },1200);
+
+  // 目录高亮
+  var links=Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var map={};
+  links.forEach(function(a){
+    var sec=document.querySelector(a.getAttribute("href"));
+    if(sec)map[sec.id]=a;
+  });
+  if("IntersectionObserver" in window && Object.keys(map).length){
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){a.classList.remove("active");});
+          var a=map[en.target.id];
+          if(a)a.classList.add("active");
+        }
+      });
+    },{rootMargin:"-20% 0px -70% 0px"});
+    Object.keys(map).forEach(function(id){
+      spy.observe(document.getElementById(id));
+    });
+  }
+})();
+</script>
+</body>
+</html>
