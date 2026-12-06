@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西安美食攻略：照着吃，不踩雷</title>
+<style>
+:root{
+  --paper:#FBF8F3; --card:#FFFFFF; --ink:#2E2A26; --ink-soft:#6F675E;
+  --rule:#E8E0D4; --rule-soft:#F0EAE0;
+  --c1:#D97B4F; --c2:#C99A3D; --c3:#5E8C6A; --c4:#B4616E; --c5:#7E8A99; --c6:#4F83A2;
+  --c1-bg:#FBEDE5; --c2-bg:#F9F1DD; --c3-bg:#EAF2EC; --c4-bg:#F8EAEB; --c5-bg:#EEF0F2; --c6-bg:#E8F1F6;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono","Menlo","Consolas",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--c1);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+.hero{text-align:center;padding:46px 20px 8px}
+.hero .kicker{font-size:12.5px;letter-spacing:.42em;color:var(--ink-soft);margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(27px,6.2vw,38px);line-height:1.35;letter-spacing:.02em}
+.hero .sub{margin-top:14px;color:var(--ink-soft);font-size:15px;max-width:560px;margin-left:auto;margin-right:auto}
+.hero-svg{width:min(330px,72vw);height:auto;margin:6px auto 0;display:block}
+
+/* 顶部横向目录 */
+.toc{position:sticky;top:0;z-index:30;background:rgba(251,248,243,.94);backdrop-filter:blur(6px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.toc-inner{max-width:780px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:9px 16px;scrollbar-width:none}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;font-size:13px;color:var(--ink-soft);padding:5px 11px;border-radius:999px;border:1px solid var(--rule);white-space:nowrap;background:var(--card)}
+.toc a:hover{text-decoration:none;color:var(--ink);border-color:#D8CDBB}
+.toc a.active{color:#fff;background:var(--ink);border-color:var(--ink)}
+.toc .nav-no{font-family:var(--mono);font-size:10.5px;opacity:.55;margin-right:5px}
+
+/* 章节 */
+.chapter{padding:34px 0 6px}
+.ch-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.ch-head h2{font-family:var(--serif);font-size:clamp(21px,4.6vw,25px);font-weight:700;letter-spacing:.02em}
+.sec-icon{flex:0 0 auto}
+.chapter .ch-body{border-left:2px solid var(--rule-soft);padding-left:22px}
+# 六章各自主色（h2-2..h2-7）
+#h2-2 .ch-body{border-color:#F3DCCF}
+#h2-3 .ch-body{border-color:#F0E4C4}
+#h2-4 .ch-body{border-color:#D3E3D8}
+#h2-5 .ch-body{border-color:#EFD0D4}
+#h2-6 .ch-body{border-color:#DBE0E4}
+#h2-7 .ch-body{border-color:#CFE0EA}
+h3{font-family:var(--serif);font-size:18.5px;margin:28px 0 10px;font-weight:700}
+h4{font-size:16px;margin:20px 0 8px;font-weight:700;color:var(--ink)}
+p{margin:10px 0}
+strong{font-weight:700;color:#231F1B}
+ul,ol{margin:10px 0 10px 2px;padding-left:22px}
+li{margin:6px 0}
+li::marker{color:var(--c1)}
+ol li::marker{color:var(--ink-soft);font-family:var(--mono);font-size:13px}
+
+/* 表格 */
+.table-wrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--rule);border-radius:12px;background:var(--card);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:480px}
+thead th{background:#F5EEE3;text-align:left;padding:10px 12px;font-weight:700;color:#4A4239;border-bottom:1px solid var(--rule);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.65}
+tbody tr:nth-child(even){background:#FCFAF6}
+tbody tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
+td:nth-child(3){font-family:var(--mono);font-size:12.5px;white-space:nowrap;color:#8A5A2E}
+
+/* 引用块 */
+.note{background:var(--c2-bg);border-left:3px solid var(--c2);border-radius:0 10px 10px 0;padding:11px 16px;margin:14px 0 18px;color:#5C5140;font-size:14.5px}
+.note p{margin:4px 0}
+
+/* 参考链接 */
+#h2-9 a{word-break:break-all;font-size:13px}
+#h2-9 ul{list-style:none;padding-left:0}
+#h2-9 li{font-size:13px;color:var(--ink-soft);padding-left:16px;position:relative}
+#h2-9 li::before{content:"·";position:absolute;left:4px;color:var(--c1);font-weight:700}
+
+footer{text-align:center;color:var(--ink-soft);font-size:12.5px;padding:40px 20px 48px;border-top:1px solid var(--rule);margin-top:36px}
+
+/* 淡入 */
+.chapter{opacity:0;transform:translateY(10px);animation:rise .55s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.chapter{opacity:1;transform:none;animation:none}html{scroll-behavior:auto}}
+@media(max-width:560px){
+  .chapter .ch-body{border-left:none;padding-left:0}
+  .ch-head{gap:11px}
+  table{font-size:13px}
+}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="kicker">碳水之都 · 本地吃法</div>
+    <h1>西安美食攻略<br>照着吃，不踩雷</h1>
+    <p class="sub">回坊支巷、早市夜市、陕菜正餐、西北风味——按「在哪吃」排好的一篇，照着走就行。</p>
+    <svg viewBox="0 0 320 200" class="hero-svg" role="img" aria-label="一碗泡馍与筷子的手绘线条插画">
+  <g fill="none" stroke="#2E2A26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 96c0 34 44 56 100 56s100-22 100-56" />
+    <path d="M48 96h224" />
+    <path d="M60 96c14-16 42-24 100-24s86 8 100 24" stroke-dasharray="1 7" opacity=".55"/>
+    <path d="M120 52c-8-10 8-14 0-24M160 52c-8-10 8-14 0-24M200 52c-8-10 8-14 0-24" stroke="#B58A4E"/>
+    <ellipse cx="128" cy="88" rx="11" ry="7" fill="#F3E3C2" stroke="none"/>
+    <ellipse cx="158" cy="82" rx="13" ry="8" fill="#F3E3C2" stroke="none"/>
+    <ellipse cx="190" cy="89" rx="10" ry="6.5" fill="#F3E3C2" stroke="none"/>
+    <path d="M128 88l2-4M158 82l2-4M190 89l2-4" stroke="#B58A4E" stroke-width="1.6"/>
+    <path d="M70 120q18 10 36 0M120 130q18 10 36 0M172 124q18 10 36 0" stroke-width="1.6" opacity=".5"/>
+    <line x1="206" y1="20" x2="168" y2="92" stroke="#8A6B3F"/>
+    <line x1="218" y1="22" x2="180" y2="94" stroke="#8A6B3F"/>
+    <path d="M92 172q28 8 68 8t68-8" stroke-width="1.8" opacity=".45"/>
+  </g>
+</svg>
+  </header>
+  <nav class="toc" aria-label="章节目录">
+    <div class="toc-inner">
+        <a href="#h2-1" data-target="h2-1"><span class="nav-no">01</span>怎么用这份攻略</a>
+        <a href="#h2-2" data-target="h2-2"><span class="nav-no">02</span>一、回坊片区（北院门 / 大皮院 / 西羊市 / 洒金桥）</a>
+        <a href="#h2-3" data-target="h2-3"><span class="nav-no">03</span>二、本地日常街区（本地人真正吃饭的地方）</a>
+        <a href="#h2-4" data-target="h2-4"><span class="nav-no">04</span>三、陕菜正餐（坐下来吃一桌）</a>
+        <a href="#h2-5" data-target="h2-5"><span class="nav-no">05</span>四、西北风味（新疆 / 宁夏 / 西北菜）</a>
+        <a href="#h2-6" data-target="h2-6"><span class="nav-no">06</span>五、避坑指南</a>
+        <a href="#h2-7" data-target="h2-7"><span class="nav-no">07</span>六、实用信息</a>
+        <a href="#h2-8" data-target="h2-8"><span class="nav-no">08</span>附录：单品类速查表</a>
+        <a href="#h2-9" data-target="h2-9"><span class="nav-no">09</span>参考来源</a>
+    </div>
+  </nav>
+  <main class="wrap">
+      <p>西安是"碳水之都"。几千年里，汉人的面食讲究和回坊的清真风味在这座城里并存，炖出了一种很"实在"的吃法——馍要自己掰、面要宽如裤带、辣子讲究香而不燥。来西安别急着打卡网红招牌，先记住一句话：<strong>本地人认的老店，大多藏在回民街的支巷，而不是主街的牌坊底下。</strong></p>
+      <p>这份攻略按"<strong>在哪吃</strong>"重新排了——回坊片区、本地日常街区、陕菜正餐、西北风味四大片，各有一节；想临时想起"某一样吃什么"，翻最后的<strong>单品类速查表</strong>反查即可。</p>
+  <section class="chapter" id="h2-1">
+    <header class="ch-head">
+      <h2>怎么用这份攻略</h2>
+    </header>
+    <div class="ch-body">
+      <ul>
+        <li><strong>时间紧、名气大</strong>：直接看「一、回坊片区」，泡馍、甑糕、小炒、酸梅汤一网打尽，两小时走完。</li>
+        <li><strong>想吃本地人真正吃的那口</strong>：看「二、本地日常街区」——早市一碗肉丸胡辣汤、中午一碗油泼面、晚上一份粉蒸肉夹馍，这才是西安人过日子的一日三餐。</li>
+        <li><strong>想坐下来吃一桌</strong>：看「三、陕菜正餐」，葫芦鸡、蒸碗、陕菜老字号一次讲清。</li>
+        <li><strong>想换口味吃西北菜</strong>：看「四、西北风味」，手抓羊肉、红柳大串、烤包子、抓饭。</li>
+        <li><strong>怕踩坑、想带伴手礼</strong>：翻「五、避坑指南」「六、实用信息」。</li>
+      </ul>
+    </div>
+  </section>
+  <section class="chapter" id="h2-2">
+    <header class="ch-head"><svg class="sec-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#D97B4F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h16M6 13c0 5 12 5 12 0M8 13c0 3 8 3 8 0M12 9V4M10.5 5.5 12 4l1.5 1.5"/></svg>
+      <h2>一、回坊片区（北院门 / 大皮院 / 西羊市 / 洒金桥）</h2>
+    </header>
+    <div class="ch-body">
+      <h3>片区认知：回民街不是"一条街"</h3>
+      <p>回民街是坊上由<strong>北院门、大皮院、西羊市、洒金桥</strong>几条巷子连成的片区。北院门最热闹最游客，越往西（大皮院→西羊市→洒金桥）越本地、越便宜、味道越稳。<strong>洒金桥</strong>是回民美食的终极宝藏街，本地人"深夜食堂"——腊牛肉、甑糕、小炒泡馍、酸汤水饺都在这。</p>
+      <h3>核心单品</h3>
+      <ul>
+        <li><strong>羊肉泡馍 / 牛羊肉泡馍</strong>：饦饦馍掰碎回锅，加羊肉片、粉丝、木耳、黄花菜，浇浓汤煮成。料重味醇、肉烂汤浓。<strong>馍必须自己掰</strong>成黄豆粒大小；煮法四句黑话——<strong>"干泡"（干拔，汤收进馍）、"口汤"（吃完剩一口汤）、"水围城"（汤多围馍，新手首选）、"单走"（馍汤分开）</strong>。<strong>"普通 vs 优质"只差肉量</strong>（普通约2–3两，优质约5两），第一次点普通就够。别把水盆羊肉当泡馍——泡馍是"煮馍"，水盆是清汤配月牙饼，两回事。</li>
+        <li><strong>小炒泡馍</strong>：泡馍的酸辣升级版，生肉下锅爆炒，讲究锅气。本地老食客会在马洪家加个鸡蛋。</li>
+        <li><strong>凉皮（四种流派）</strong>：西安"凉皮"是统称，四种皮子口感各不同——<strong>秦镇米皮</strong>（大米做，白薄软糯，碗底垫黄豆芽、上撒芹菜丁，认准"盐多醋少辣子旺"）、<strong>汉中面皮/热米皮</strong>（大米，宽薄软、汤汁多微麻，常热吃）、<strong>麻酱酿皮</strong>（回坊独有，不洗或少洗面筋、必加芝麻酱，浓郁挂汁，是"凉皮里的麻酱派"）、<strong>岐山擀面皮</strong>（宝鸡风味，酸味最重最筋道，外地人可能吃不惯）。回坊吃麻酱酿皮，别处认秦镇米皮或魏家凉皮"秘制凉皮"。</li>
+        <li><strong>甑糕</strong>：糯米与红枣层层相叠蒸成，软糯香甜、枣香浓。<strong>上午买</strong>，很多摊子中午前卖完。</li>
+        <li><strong>腊牛羊肉</strong>：清真做法，腊牛肉（杨天玉/刘纪孝）夹馍或切片，是回坊招牌。</li>
+        <li><strong>小酥肉</strong>：牛肉小酥肉，定家最出名，配米饭吃。</li>
+        <li><strong>贾三灌汤包</strong>：皮薄如纸、馅嫩汤鲜。<strong>先开窗、再吸汤、后吃馅</strong>，别用筷子戳破烫嘴。</li>
+        <li><strong>酸梅汤</strong>：花奶奶手工熬，酸味足、甜味淡。</li>
+      </ul>
+      <h3>回坊店铺表</h3>
+      <p><strong>泡馍与小炒（回坊 + 钟楼老字号）</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>同盛祥</td><td>牛羊肉泡馍（国家级非遗）</td><td>40–45元</td><td>西大街5号（近钟楼）</td></tr>
+          <tr><td>老孙家饭庄</td><td>牛羊肉泡馍、小吃</td><td>41元</td><td>东大街264号</td></tr>
+          <tr><td>老刘家泡馍</td><td>牛羊肉泡馍（头汤出名）</td><td>约30元</td><td>北广济街101号</td></tr>
+          <tr><td>果渊斋老米家</td><td>羊肉泡馍（只开到15:00）</td><td>约24–30元</td><td>北广济街277号</td></tr>
+          <tr><td>老米家大雨泡馍</td><td>牛羊肉泡馍</td><td>约28–58元</td><td>西羊市/北广济街</td></tr>
+          <tr><td>刘信牛羊肉小炒泡馍</td><td>生肉小炒泡馍（酸辣）</td><td>约24–29元</td><td>洒金桥129号</td></tr>
+          <tr><td>马洪小炒泡馍</td><td>小炒泡馍（本地口碑，加鸡蛋是老食客隐藏吃法）</td><td>约28–40元</td><td>红埠街46号</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>回坊小吃</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>贾三灌汤包子馆</td><td>灌汤包</td><td>约20元/笼</td><td>北院门93号</td></tr>
+          <tr><td>盛志望麻酱酿皮</td><td>麻酱酿皮</td><td>约8–15元</td><td>大皮院225号</td></tr>
+          <tr><td>杨天玉腊牛羊肉</td><td>腊牛肉夹馍</td><td>约15元/个</td><td>北院门北口/洒金桥</td></tr>
+          <tr><td>胖子甑糕</td><td>甑糕</td><td>约10–15元</td><td>洒金桥（上午售罄）</td></tr>
+          <tr><td>东南亚甑糕</td><td>甑糕</td><td>约10–15元</td><td>西羊市</td></tr>
+          <tr><td>定家小酥肉</td><td>牛肉小酥肉</td><td>约23–28元</td><td>大皮院西口223号</td></tr>
+          <tr><td>花奶奶酸梅汤</td><td>酸梅汤</td><td>约10元/杯</td><td>大皮院/洒金桥</td></tr>
+          <tr><td>刘纪孝腊牛羊肉</td><td>腊牛羊肉</td><td>约80元/斤</td><td>西羊市/桥梓口交界</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>游客区踩雷警告</h3>
+      <ol>
+        <li><strong>回民街主街（北院门）的"老X家肉夹馍"</strong>：名字像但味道不对，认准樊记、秦豫、子午路张记、王魁。主街很多店是"游客必吃"招牌的包装货。</li>
+        <li><strong>景区周边30元以上的"网红biangbiang面"</strong>：大概率是预包装面条，手工现扯+油泼现浇+配菜至少三样才是真货。</li>
+        <li><strong>回民街主街小吃</strong>：比大皮院、洒金桥贵30%–50%，味道还更商业化。招牌密、叫卖响的越要绕开，往里走支巷。</li>
+        <li><strong>"优质泡馍价格翻倍"</strong>：优质只多肉，不是翻倍的干货，第一次吃普通即可。</li>
+        <li><strong>永兴坊</strong>：环境好、非遗集中、适合拍照，但部分小吃偏形式化、味道一般，粉汤羊血尤为被本地人吐槽。当"民俗展"逛可以，别当"地道味"指望。</li>
+      </ol>
+      <h3>回坊一日动线（钟楼出发，约两小时走路走完）</h3>
+      <ol>
+        <li><strong>钟鼓楼广场</strong>起步热身，周边小吃摊只看别买。</li>
+        <li><strong>北院门</strong>从南往北走一遍，不急着买，记住哪家排队长。</li>
+        <li>拐进<strong>大皮院</strong>坐下吃正餐：泡馍（一真楼/老米家）、小炒（刘信）、小酥肉（定家）、麻酱酿皮（盛志望）。</li>
+        <li>沿<strong>西羊市</strong>补一份凉皮或甑糕，走到<strong>洒金桥</strong>买腊牛肉（杨天玉/刘纪孝）收尾。</li>
+      </ol>
+      <h3>两日动线（吃得更透）</h3>
+      <ul>
+        <li><strong>Day 1 上午</strong>：小南门/东仓门早市吃早餐（油茶麻花、胡辣汤、甑糕）→ 上午逛秦豫肉夹馍（只开到13:30）。</li>
+        <li><strong>Day 1 下午/晚</strong>：回坊支巷深度逛吃（大皮院泡馍+小炒+麻酱酿皮+定家小酥肉），花奶奶酸梅汤收尾。</li>
+        <li><strong>Day 2 上午</strong>：竹笆市樊记肉夹馍+黄桂稠酒，逛书院门。</li>
+        <li><strong>Day 2 中午</strong>：爱骅裤带面馆（三合一+冰峰），隔壁带一个秦豫/子午路张记肉夹馍。</li>
+        <li><strong>Day 2 下午/晚</strong>：建国门老菜场逛+西安饭庄尝葫芦鸡（或老碗吃陕菜），晚上永兴坊夜游拍照。</li>
+      </ul>
+    </div>
+  </section>
+  <section class="chapter" id="h2-3">
+    <header class="ch-head"><svg class="sec-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20c0-3 3-4 3-7s-3-4-3-7M19 20c0-3-3-4-3-7s3-4 3-7M12 21V3M10.5 4.5 12 3l1.5 1.5"/></svg>
+      <h2>二、本地日常街区（本地人真正吃饭的地方）</h2>
+    </header>
+    <div class="ch-body">
+      <p>回坊是游客的胃，这一节才是西安人自己的胃。<strong>不回坊、不进景区</strong>，本地人一天到底吃什么？答案在三句话里：<strong>早上早市一碗糊辣汤，中午巷子一碗面，晚上夜市一份烧烤配粉蒸肉。</strong></p>
+      <h3>（一）早餐吃什么</h3>
+      <p><strong>肉丸胡辣汤</strong>——西安人早餐的"霸主"。它和<strong>河南胡椒胡辣汤</strong>是完全两码事：河南版是胡椒熬的清汤，主料是海带、豆腐丝、面筋块，配油条油饼；西安版用牛棒骨配花椒小茴香熬汤勾芡，主料是<strong>手打牛肉丸＋土豆、莲花白、菜花</strong>，浓稠挂勺，起锅淋一勺油泼辣子，麻味直冲天灵盖。<strong>本地人怎么配</strong>：一碗糊辣汤掰块饦饦馍（或饦饦馍夹个腊牛肉夹馍）就是标配一顿。第一次点说"小碗"，辣子油按自己口味添；很多摊只出一锅，<strong>上午早点去</strong>，晚了卖完。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>刘老虎肉丸糊辣汤（总店）</td><td>肉丸糊辣汤、配菜丰富</td><td>约6–12元</td><td>莲湖路（从新巷12号）</td></tr>
+          <tr><td>李唯一优质肉丸糊辣汤</td><td>肉丸糊辣汤（回坊老字号）</td><td>约11元</td><td>洒金桥127号</td></tr>
+          <tr><td>邢老三肉丸糊辣汤</td><td>肉丸糊辣汤（非遗美食，西安总店）</td><td>约8–17元</td><td>劳动西路5号（凌晨4点半开门）</td></tr>
+          <tr><td>老字号贾家肉丸糊辣汤（光明巷店）</td><td>肉丸糊辣汤</td><td>约10元</td><td>大皮院/西羊市（光明巷）</td></tr>
+          <tr><td>马奎肉丸糊辣汤腊牛肉夹馍（康乐路店）</td><td>肉丸糊辣汤、腊牛肉夹馍</td><td>约13元</td><td>康乐路（韩森寨商圈）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>油茶麻花</strong>——"油茶"不是茶，是面粉清油炒熟后熬出的咸香糊糊，泡进现炸麻花，撒黄豆、花生、杏仁、芝麻碎。麻花先酥后软，坚果香越嚼越香，暖胃顶饱，是旧时城墙根挑夫脚夫的"扛饿早饭"。<strong>啥时候吃</strong>：早市和城墙根老字号，一碗3–4元。第一次点说"一碗油茶、两根麻花"。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>贾德祥油茶铺</td><td>油茶麻花</td><td>约3–4元</td><td>北广济街195号</td></tr>
+          <tr><td>老乌家油茶麻花</td><td>油茶麻花（城区口碑老摊）</td><td>约3–4元</td><td>城内流动/顺城巷早市一带</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>豆腐脑</strong>——西安是<strong>咸口带卤</strong>：嫩豆腐脑浇酱油卤汁、配榨菜辣椒，配油条油饼。想把"两样都尝"就点<strong>"两餐"</strong>：豆腐脑和河南胡辣汤各舀一半搅在一起，本地食客的隐藏吃法。</p>
+      <p><strong>蛋菜夹馍</strong>——清真江湖里"非主流"夹馍：咸鸭蛋黄＋玫瑰咸菜＋花生米，油汪咸香，不夹肉也过瘾。<strong>老金家蛋菜夹馍</strong>（洒金桥3号）是代表作，第一次点说"一个蛋菜夹馍"，胃口小可少放咸菜。</p>
+      <p><strong>时辰包子</strong>——渭南名吃、陕西省非物质文化遗产，西安也有不少速食店挂"时辰包子"招牌。皮薄馅多、油泼辣子一蘸是标配；懂行的饕客会专程去渭南吃头锅（包子一下笼气就塌，现蒸现吃最佳）。<strong>注意与时下回坊灌汤包区分</strong>：时辰包子是渭南关中风味，贾三是清真灌汤，两回事。</p>
+      <p><strong>粉汤羊血</strong>——西安三大泡馍之一（葫芦头、粉汤羊血、三鲜煮馍都是汉家泡馍），粉丝＋羊血＋豆腐＋蒜苗，酸辣汤，驱寒暖胃，夜宵良选。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>惠记粉汤羊血</td><td>粉汤羊血、梆梆肉</td><td>约20元</td><td>小南门（交警三大队西侧）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>（二）午饭面馆：本地人真正吃的那碗面</h3>
+      <p><strong>油泼面</strong>——本地人午饭真正点的那一碗。它不是biangbiang面那种"名气大"的招牌，就是居民区巷口一碗素面：粗宽扯面煮好，铺辣椒面、蒜末、葱花，热菜籽油"滋啦"一泼，沿碗边淋一勺陈醋。市区路边小馆<strong>12–14元一碗</strong>，一口面一口蒜，吃完再来碗免费面汤"原汤化原食"。认准<strong>"手工扯面＋菜籽油现泼"</strong>，景区/大饭店超30元的、"十合一"臊子一堆的，多是做游客生意的，别点花哨，先尝纯油泼。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>老白家面馆</td><td>油泼面（39年老店，一天约1600碗）</td><td>约12–17元</td><td>测绘东路</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>（biangbiang面、裤带面爱好者见下方两条——爱骅、老李家，两者同为关中扯面，加臊子吃法类似。）</p>
+      <p><strong>杨凌蘸水面</strong>——"面白薄筋光，汤汪蒜辣香，汤面分盆装"。面捞进大盆清汤，夹一根蘸进小碗蒜汁辣油里吃，一根面就是一两多。本地人夏天解馋首选，认准"杨凌/陕西蘸水面"招牌。</p>
+      <p><strong>户县软面</strong>——户县（鄠邑区）风味，手工擀制、不薄不厚、香软滑润，浇卤或油泼都行。第一次点说"油泼软面"最稳。</p>
+      <p><strong>蓝田饸饹 / 荞面饸饹</strong>——蓝田特产，荞麦面压出细圆条，可冷吃（夏天拌红油辣子，爽滑筋道）可热吃（浇汤臊子）。和凉皮一样冷热两吃，夏天是解暑主力。</p>
+      <p><strong>蒜蘸面</strong>——油泼面的亲兄弟：面不加料，蘸一碗蒜汁、醋、油泼辣子吃，比拌着吃更辣更冲，重口解馋。</p>
+      <p><strong>腊汁肉揪面片</strong>——厚实筋道的面片，浇软烂腊汁肉淋腊肉汁，咸香多汁。<strong>刘记腊汁肉揪面片</strong>（大车家巷33号）号称西安第一家，被吴彦祖翻过牌子。</p>
+      <p><strong>三鲜煮馍</strong>——汉家泡馍（和回坊牛羊肉泡馍不是一路）：配丸子、五花肉、响皮，用猪腿骨鸡鸭架熬的高汤煮馍，汤鲜味浓。<strong>馍掰成指甲盖大小</strong>（比回坊泡馍的黄豆粒大），讲究点"三鲜戴帽"（面上再盖个莲菜炒肉片/青椒鸡丁）。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>牛娃户县手工软面</td><td>户县软面</td><td>约15元内</td><td>城内（户县软面老店）</td></tr>
+          <tr><td>刘记腊汁肉揪面片</td><td>腊汁肉揪面片</td><td>约20元</td><td>大车家巷33号</td></tr>
+          <tr><td>韩记三鲜煮馍</td><td>三鲜煮馍、三鲜戴帽</td><td>约25元</td><td>四府街十字西南角</td></tr>
+          <tr><td>赵西安三鲜煮馍</td><td>三鲜煮馍</td><td>约25元</td><td>大车家巷</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>葫芦头（猪大肠泡馍）</strong>——以猪大肠头为主的汉家泡馍，配掰碎的饦饦馍，本地人比羊肉泡馍更日常。汤浓味醇、大肠处理干净不腥，配<strong>"梆梆肉"（熏大肠）</strong>是隐藏吃法。基础款约24–28元，想更嫩点"精肠/优质肠头"约29–35元。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>春发生</td><td>葫芦头泡馍（省非遗）</td><td>约30–40元</td><td>老字号多店</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>（三）小吃 / 凉菜</h3>
+      <p><strong>粉蒸肉（配荷叶饼）</strong>——用米粉裹肉蒸得软糯，夹进热腾腾的荷叶饼，配口蒜，肥瘦相间、油香四溢。回坊的粉蒸肉用牛羊肉。<strong>马建山口口香粉蒸肉</strong>（洒金桥清真西寺门口）、<strong>杨家粉蒸肉</strong>（晚上才开，越夜人越多）都是本地人排队的心头好。</p>
+      <p><strong>卤汁凉粉</strong>——被称作"坊上黑暗料理"：卤汁＋凉粉＋掰馍＋皮蛋＋芥末＋芝麻酱＋油泼辣子＋蒜汁＋醋香油，层层混搭。酸辣香麻呛、亦凉亦热，爱的人爱死，不爱的人敬而远之。<strong>沿碗边一层层刨着吃</strong>，别搅匀；芥末按口味加减（不加体验少一半）。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>宏顺祥卤汁凉粉</td><td>卤汁凉粉（坊上老字号）</td><td>约15元</td><td>北广济街212号</td></tr>
+          <tr><td>老何家卤汁凉粉</td><td>卤汁凉粉＋皮蛋＋腊牛肉</td><td>约15元</td><td>小学习东巷</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>浆水鱼鱼 / 搅团</strong>——夏季三伏天的救命小吃。浆水鱼鱼是玉米面或淀粉漏成"小鱼"状、泡酸浆水汤里，酸辣爽滑，清热解暑；搅团是"面搅成的浆糊"，可"水围城""漂鱼儿"。都是家常凉食，早市/夏日路边摊多见。</p>
+      <p><strong>蜂蜜凉粽子</strong>——夏令小吃，纯糯米做成菱角状（不包馅不裹粽叶），凉吃时用丝线割成片、淋蜂蜜或玫瑰桂花糖浆，筋软凉甜。始于唐代"烧尾宴"的"赐绯含香粽"。</p>
+      <p><strong>镜糕</strong>——"小如镜、圆如镜、厚不盈指"，江米粉在小竹木笼屉里蒸成，撒红绿糖、青红丝，是回民街一带的零食小点。和甑糕是完全不同的两种东西，别搞混。</p>
+      <p><strong>油糕 / 糖糕</strong>——炸出来的甜口点心，外酥里糯、红糖/白糖馅，热吃最佳，凉了口感差。早市油锅现炸的最香。</p>
+      <p><strong>蒸碗（条子肉、黄焖鸡等）</strong>——关中人过年过节、婚丧嫁娶摆宴的骨架菜：条子肉（带皮五花先煮后炸再蒸，皮皱肉糯，入口即化）、小酥肉、黄焖鸡、四喜丸子、八宝甜饭，一屉屉上笼蒸得软烂入味。老字号<strong>西安饭庄</strong>有"八大碗"礼盒（粉蒸肉、梅菜扣肉、红烧丸子、小酥肉、黄焖鸡等），年节可买带走；建西街东口一带也有蒸碗摊，现装现蒸。<strong>第一次怎么点</strong>：一人点条子肉＋小酥肉两三碗配米饭就够，不用整席；条子肉是好蒸碗的试金石，炸皮起皱、蒸到透亮筷子一夹就颤才是功夫到家。</p>
+      <h3>本地日常店铺总表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>樊记腊汁肉夹馍</td><td>腊汁肉夹馍、黄桂稠酒</td><td>约19元</td><td>竹笆市街53号</td></tr>
+          <tr><td>秦豫肉夹馍</td><td>腊汁肉夹馍（《舌尖》圈）</td><td>约15元</td><td>东木头市19号</td></tr>
+          <tr><td>子午路张记肉夹馍</td><td>肉夹馍（三肥七瘦）</td><td>约22元</td><td>翠华路227号</td></tr>
+          <tr><td>王魁腊汁肉夹馍</td><td>肉夹馍、陶缸老卤</td><td>约20元</td><td>长乐坊</td></tr>
+          <tr><td>魏家凉皮</td><td>秘制凉皮、米皮面皮</td><td>约15元</td><td>连锁（南门店等）</td></tr>
+          <tr><td>薛昌利大米面皮</td><td>秦镇米皮</td><td>约15元内</td><td>秦镇/西安多店</td></tr>
+          <tr><td>爱骅裤带面馆</td><td>biangbiang面（三合一/四合一）</td><td>约22元</td><td>碑林区安居巷</td></tr>
+          <tr><td>老李家biangbiang面</td><td>金匮菠菜biangbiang面/岐山臊子面</td><td>约23元</td><td>东大街骡马市口</td></tr>
+          <tr><td>惠记粉汤羊血</td><td>粉汤羊血、梆梆肉</td><td>约20元</td><td>小南门（交警三大队西侧）</td></tr>
+          <tr><td>春发生</td><td>葫芦头泡馍（省非遗）</td><td>约30–40元</td><td>老字号多店</td></tr>
+          <tr><td>刘老虎肉丸糊辣汤（总店）</td><td>肉丸糊辣汤</td><td>约6–12元</td><td>莲湖路</td></tr>
+          <tr><td>李唯一优质肉丸糊辣汤</td><td>肉丸糊辣汤</td><td>约11元</td><td>洒金桥127号</td></tr>
+          <tr><td>邢老三肉丸糊辣汤</td><td>肉丸糊辣汤（非遗）</td><td>约8–17元</td><td>劳动西路5号</td></tr>
+          <tr><td>贾德祥油茶铺</td><td>油茶麻花</td><td>约3–4元</td><td>北广济街195号</td></tr>
+          <tr><td>老金家蛋菜夹馍</td><td>蛋菜夹馍（咸蛋黄+玫瑰咸菜）</td><td>约10元</td><td>洒金桥3号</td></tr>
+          <tr><td>老白家面馆</td><td>油泼面</td><td>约12–17元</td><td>测绘东路</td></tr>
+          <tr><td>刘记腊汁肉揪面片</td><td>腊汁肉揪面片</td><td>约20元</td><td>大车家巷33号</td></tr>
+          <tr><td>韩记三鲜煮馍</td><td>三鲜煮馍</td><td>约25元</td><td>四府街十字西南角</td></tr>
+          <tr><td>宏顺祥卤汁凉粉</td><td>卤汁凉粉</td><td>约15元</td><td>北广济街212号</td></tr>
+          <tr><td>老何家卤汁凉粉</td><td>卤汁凉粉</td><td>约15元</td><td>小学习东巷</td></tr>
+          <tr><td>马建山口口香粉蒸肉</td><td>粉蒸肉＋荷叶饼</td><td>约20元</td><td>洒金桥清真西寺门口</td></tr>
+          <tr><td>杨家粉蒸肉</td><td>粉蒸肉＋荷叶饼（夜宵）</td><td>约20元</td><td>洒金桥</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>本地街区逐个逛（非回坊、非景区）</h3>
+      <p><strong>核实说明</strong>：以下街区以网上公开攻略与点评交叉核实，标注营业时段与现状。城中村类街区（吉祥村、沙井村等）已列入雁塔区城中村改造范围，<strong>去之前建议地图再查一次是否仍在营业</strong>，别为一口吃跑空。</p>
+      <ul>
+        <li><strong>小南门早市（勿幕门—含光门顺城巷）</strong>：含光门至勿幕门一段约342米、120个摊位，<strong>每天6:00–9:00</strong>，上过央视的"西安最有名早市"。买菜买果是引子，真正要吃的是城墙根下的早餐摊：油茶麻花、菜盒肉盒、肉丸胡辣汤、豆浆包子、宫廷牛肉饼、肘子夹馍、粉蒸肉夹馍。小吃集中在<strong>"小南门里侧十字"（南四府街、报恩寺街、太阳庙门街十字）</strong>，早市撤摊后这段早餐摊仍排长队。建议<strong>7:00–8:30</strong>到，勿开车，从含光门地铁站D口沿城墙根步行约5分钟。</li>
+        <li><strong>东仓门早市</strong>：碑林区西半截巷东仓门路，<strong>每天6:30–9:00</strong>，比小南门更"原汁原味"的老西安菜市场，油茶麻花、胡辣汤、甑糕摊子齐。</li>
+        <li><strong>建国门老菜场</strong>：建国门里顺城巷，原平绒厂改造的"老菜场市井文化创意街区"，<strong>保留菜市场摊位＋潮玩咖啡酒吧</strong>，网红打卡与市井买菜并存。适合<strong>午后到晚上</strong>逛，水果摊要买明码标价的。</li>
+        <li><strong>大车家巷</strong>：西安的"面食天堂"，户县摆汤面、杠子面、手撕面、棍棍面、揪面片、饺子一应俱全，本地人吃面首选，比回民街清净、价格实在。赵西安三鲜煮馍、刘记腊汁肉揪面片（33号）都在此。</li>
+        <li><strong>草场坡夜市</strong>：东邻文艺路、西倚长安路，夜宵吃多了烧烤，来这吃碗<strong>菠菜面</strong>最对味，傍晚到深夜营业。</li>
+        <li><strong>龙首村（龙首原）夜市</strong>：北郊吃货小天堂，傍晚到凌晨，烧烤、地摊、小吃种类繁多，几家烧烤店入夜后座无虚席。</li>
+        <li><strong>振兴路</strong>：粉巷一带的老城巷子，腊牛肉夹馍（刘峰家）等汉民小馆集中，本地人常去。</li>
+        <li><strong>甘家寨</strong>：距高新近的城中村夜市，串串（老成都传统串串香）是一景，肥肠、兔肉串摆满冰柜。</li>
+        <li><strong>大学南路 / 边家村夜市</strong>：西北大学老校区南边，一到晚上烧烤摊、炸串摊人声鼎沸，青春气十足。</li>
+        <li><strong>吉祥村 / 沙井村</strong>：雁塔区含光路沿线大城中村，小吃摊密集（吉祥村十字向东有老牌子"骨头庄"酱大骨头）。<strong>注意</strong>：吉祥村已列入城中村改造范围、进度靠前，面貌可能变化；沙井村截至2024年底尚未发拆迁通知。行前高德/大众点评确认。</li>
+      </ul>
+      <h3>早市 / 夜市时间表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>场所</th><th>时段</th><th>主打</th></tr></thead>
+          <tbody>
+          <tr><td>小南门早市</td><td>每天 6:00–9:00</td><td>油茶麻花、菜盒、胡辣汤、宫廷牛肉饼、肘子夹馍</td></tr>
+          <tr><td>东仓门早市</td><td>每天 6:30–9:00</td><td>油茶麻花、胡辣汤、甑糕</td></tr>
+          <tr><td>建国门老菜场</td><td>全天（午后至晚最热闹）</td><td>菜场＋文创、咖啡、酒吧</td></tr>
+          <tr><td>大车家巷</td><td>全天（午晚饭点为主）</td><td>户县摆汤面、揪面片、三鲜煮馍、饺子</td></tr>
+          <tr><td>草场坡夜市</td><td>傍晚–深夜</td><td>菠菜面、烧烤</td></tr>
+          <tr><td>龙首村夜市</td><td>傍晚–凌晨</td><td>烧烤、地摊小吃</td></tr>
+          <tr><td>甘家寨 / 大学南路夜市</td><td>傍晚–深夜</td><td>串串、烧烤、炸串</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>西安人的一天（本地吃法动线）</h3>
+      <ul>
+        <li><strong>早上 7:30</strong>：小南门或东仓门早市——一碗肉丸胡辣汤掰饦饦馍，或油茶麻花，顺带一个牛肉饼/肘子夹馍。</li>
+        <li><strong>中午 12:00</strong>：大车家巷或居民区巷口面馆——一碗油泼面（或蘸水面、揪面片、三鲜煮馍），配蒜、饭后一碗面汤。</li>
+        <li><strong>下午 3:00</strong>：建国门老菜场逛一圈，喝杯咖啡/饮料歇脚。</li>
+        <li><strong>晚上 8:00 后</strong>：草场坡/龙首村/甘家寨夜市——几串烧烤＋一份粉蒸肉夹馍或卤汁凉粉，收尾。</li>
+      </ul>
+    </div>
+  </section>
+  <section class="chapter" id="h2-4">
+    <header class="ch-head"><svg class="sec-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#5E8C6A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M8 8l4-4 4 4M7 16h10M9 16l-3 5M15 16l3 5"/></svg>
+      <h2>三、陕菜正餐（坐下来吃一桌）</h2>
+    </header>
+    <div class="ch-body">
+      <h3>陕菜点什么</h3>
+      <p>招牌五样：<strong>葫芦鸡</strong>（整鸡，适合3–4人）、<strong>条子肉/蒸碗</strong>（见本地日常蒸碗条）、<strong>晾衣毛肚</strong>、<strong>辣子蒜羊血</strong>、<strong>黄桂稠酒</strong>。两人慎点葫芦鸡，多数馆子现炸要等30分钟以上。</p>
+      <h3>1. 葫芦鸡（陕菜头牌）</h3>
+      <ul>
+        <li><strong>是什么</strong>：西安传统名菜，源自唐代宫廷，"长安第一味"。方言也叫"囫囵鸡"（整鸡），取嫩母鸡先煮定型、再上笼蒸至酥烂、最后入六成热菜籽油速炸，皮酥肉嫩、筷子一抖骨肉分离。</li>
+        <li><strong>什么味</strong>：皮金黄酥脆如纸，肉软烂多汁，空口吃满口油香，蘸椒盐或辣椒面提香解腻。</li>
+        <li><strong>第一次怎么吃</strong>：上桌趁热撕带皮鸡腿先尝；传统配椒盐，也可要辣椒面。<strong>整鸡适合3–4人，两人吃要慎点、易剩</strong>；多数陕菜馆需现炸，<strong>提前报人数，等30分钟以上是常态</strong>。</li>
+      </ul>
+      <p><strong>哪几家好</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>醉长安</td><td>葫芦鸡、晾衣毛肚（非遗主厨）</td><td>约83元</td><td>书院门步行街56号（南门总店）</td></tr>
+          <tr><td>长安大排档</td><td>葫芦鸡、关中六小碗</td><td>约53元</td><td>小寨赛格国际购物中心6楼</td></tr>
+          <tr><td>竹间葫芦鸡</td><td>葫芦鸡、拔丝红薯（接地气老味）</td><td>约50元</td><td>长安区郭杜（西安外国语大学长安校区南门旁）</td></tr>
+          <tr><td>窄巷子陕菜馆</td><td>葫芦鸡蘸辣面、关中条子肉</td><td>约65元</td><td>南大街粉巷</td></tr>
+          <tr><td>大厨小馆</td><td>葫芦鸡、酿皮子、枣沫糊</td><td>约42元</td><td>高新一路7号</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>陕菜老字号（下图两条同为正餐选择）</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>西安饭庄</td><td>葫芦鸡、黄桂稠酒、陕菜</td><td>约85元</td><td>东大街298号</td></tr>
+          <tr><td>老碗</td><td>陕菜小馆（年糕炒黄鱼）</td><td>约54元</td><td>湘子庙街55号</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>2. 更多陕菜馆（按场景挑）</h3>
+      <p><strong>宴请 / 正式</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>莲花餐饮（陕南菜）</td><td>紫阳蒸盆子、叫花鸡、糯米鸭、汉江酸菜鱼</td><td>约99元</td><td>高新路89号（云顶园商铺）</td></tr>
+          <tr><td>德发长</td><td>饺子宴（非遗，318种花样）、酸汤水饺</td><td>散点约60元</td><td>钟鼓楼广场西大街3号</td></tr>
+          <tr><td>西安烤鸭店</td><td>369烤鸭、鸭肉包子、温拌鸭肠</td><td>约75元</td><td>多店（易俗街区/西荷花园/城八路）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote class="note">
+        <p>莲花餐饮是安康（陕南）起家的老牌，20 多年，紫阳蒸盆子是镇店菜，宴请够排面；德发长吃"饺子宴"是西安接待外地客的经典（宴席版人均高，日常散点酸汤水饺不贵）；西安烤鸭店是 1916 年的中华老字号，焖炉派陕味烤鸭配鸭肉包子，和北京烤鸭不是一个路子。</p>
+      </blockquote>
+      <p><strong>家常平价（人均 40–60）</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>遇见长安</td><td>葫芦鸡、地锅茄子、长安大锅贴、铁锅鲜鱼上上签</td><td>约46–60元</td><td>连锁（赛格/阳光天地/卜蜂莲花等）</td></tr>
+          <tr><td>袁家村关中印象体验地</td><td>关中农家小吃+蒸碗：biangbiang面、搅团、浆水鱼鱼、粉汤羊血</td><td>约31元</td><td>连锁（赛格F7/曲江银泰3层等）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote class="note">
+        <p>遇见长安是商场连锁里的"性价比天花板"，量大味正，饭点常有汉服歌舞；袁家村是"进城的关中农家小吃"，摊铺式现做现买，想一口气尝遍关中风味就来这，但人多、口味偏家常。</p>
+      </blockquote>
+      <p><strong>网红但好吃</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>唐猫庭院·千年陕菜</td><td>唐猫锅子鱼、西府一口香、乌龙茶香虾球、毛笔酥</td><td>约80元（赛格店约130元）</td><td>大唐不夜城A区/赛格12层</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote class="note">
+        <p>"千年陕菜"系列，唐风庭院+夜宵+空中花园，拍照出片、口味在线。赛格店营业到凌晨；大唐不夜城店逛完夜景直接吃。</p>
+      </blockquote>
+      <p><strong>县市 / 陕南风味</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>江城小馆陕南妈妈菜</td><td>陕南家常菜（酸菜鱼、腊肉等）</td><td>约67元</td><td>南大街西木头市51号</td></tr>
+          <tr><td>古今长安老茶坊</td><td>陕菜+茶点（环境雅）</td><td>约71元</td><td>赛格国际店（小寨赛格国际购物中心内）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote class="note">
+        <p>陕南（安康/汉中）风味和关中菜是两回事——紫阳蒸盆子、腊肉、酸菜才是招牌，想换口味试江城小馆这类陕南妈妈菜。</p>
+      </blockquote>
+      <h3>3. 陕菜点菜模板</h3>
+      <ul>
+        <li><strong>2 人</strong>：1 凉（素拼 / 辣子蒜羊血或温拌腰丝）+ 1 热（条子肉/蒸碗 1 笼）+ 1 主食（锅贴或一碗面）+ 1 甜（枣沫糊）。葫芦鸡多数馆子要现炸、等 30 分钟以上，整鸡两人吃易剩，除非能分食才点。</li>
+        <li><strong>4 人</strong>：凉菜 2（素拼 + 温拌腰丝/晾衣毛肚）+ 热菜 3–4（葫芦鸡 1 只 + 条子肉 + 金边白菜/辣子蒜羊血 + 时蔬）+ 主食 1（锅贴/面）+ 甜点 1（枣沫糊/八宝饭）。</li>
+        <li><strong>6 人以上</strong>：按"凉 3 + 热 6 + 汤 1（奶汤锅子鱼/紫阳蒸盆子）+ 主食 1–2 + 甜点 1–2"配，宴请再补拔丝类凑整桌。</li>
+        <li><strong>要提前订 / 等</strong>：葫芦鸡（现炸 30 分钟+）、奶汤锅子鱼、紫阳蒸盆子属工夫菜，最好电话预订或到店先下单；西安饭庄、德发长饺子宴等老字号包间要预订。</li>
+      </ul>
+      <h3>4. 陕菜避坑</h3>
+      <ul>
+        <li><strong>"游客陕菜"</strong>：景区周边挂"葫芦鸡/陕菜"横幅、人均虚高的店，菜单全是"XX 大盘""XX 宴"，主打拍照走得快，本地人不去。认老字号 + 本地人排队的店。</li>
+        <li><strong>"饺子宴"值不值</strong>：德发长及各类"饺子宴"是文化体验，宴席版人均不低；想吃饱吃好点散点酸汤水饺更实在，别被"318 种花样"喊晕，点招牌几样就够。</li>
+        <li><strong>老字号分店品控有差</strong>：西安饭庄、德发长等分店多，钟楼/东大街总店味道最稳，商场分店为赶翻台出品偶有波动，吃招牌菜优先总店。</li>
+        <li><strong>葫芦鸡别和"炸鸡"混</strong>：它是先蒸后炸的整鸡，吃皮酥肉烂；用速冻炸鸡滥竽的皮不酥、肉发柴，上桌凉了要退。</li>
+        <li><strong>点单别贪多</strong>：陕菜量大，蒸碗、条子肉都是下饭硬菜，热菜按"人数-1"点最稳，一桌六七个菜容易剩半桌。</li>
+      </ul>
+    </div>
+  </section>
+  <section class="chapter" id="h2-5">
+    <header class="ch-head"><svg class="sec-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B4616E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 0 7 4 7 9 0 4-3 9-7 9s-7-5-7-9c0-5 3-9 7-9z" style="fill:none"/><path d="M12 3c-1 2-1 4 0 6M12 21c1-2 1-4 0-6"/></svg>
+      <h2>四、西北风味（新疆 / 宁夏 / 西北菜）</h2>
+    </header>
+    <div class="ch-body">
+      <h3>1. 手抓羊肉（清炖羊肉）</h3>
+      <ul>
+        <li><strong>是什么 / 什么味</strong>：宁夏盐池滩羊清水炖煮，出锅前才放盐，"原汤化原食"。讲究<strong>羊的产地</strong>——盐池滩羊无膻、带奶香，是手抓羊肉的命门。配椒盐、蒜泥或洋葱片，肉可蘸料吃，汤也直接喝。</li>
+        <li><strong>第一次怎么点</strong>：按部位点——<strong>肋条</strong>（羊肋排）肥瘦相间、最香，是经典；<strong>前腿</strong>偏瘦、肉紧；<strong>羊脖</strong>胶质多、肉嫩，可切片不必上手抓。<strong>要汤不要汤先说清</strong>：想喝鲜汤点"带汤手抓"，只吃肉就说"净肉"。人均高，2 人点半斤到一斤就够。</li>
+        <li><strong>哪几家好</strong>：</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>宁夏国强手抓羊肉</td><td>手抓羊排/羊脖、红柳羊肉串</td><td>约123元</td><td>未央路与凤城三路东北角（淮扬韵旁）</td></tr>
+          <tr><td>老毛手抓（含光路店）</td><td>手抓羊肉（非遗老字号）、手抓双拼</td><td>约100–140元（羊肉按斤称，约108元/斤）</td><td>含光路与崇业路十字向西100米</td></tr>
+          <tr><td>马伟手抓（未央路店）</td><td>手抓羊肉（市级非遗）</td><td>约95–105元</td><td>未央路沿线（凤城三路一带，行前查地图确认）</td></tr>
+          <tr><td>盐池羊肉·小魏手抓（西安总店）</td><td>手抓羊肉、爆炒羊羔肉、烤羊排</td><td>约85元</td><td>未央区东风路（旭峰口腔西侧60米）</td></tr>
+          <tr><td>宁夏国强手抓羊肉（西安高新大都荟店）</td><td>手抓羊肉（非遗）、红柳羊肉串</td><td>约120元</td><td>雁塔区科技路305号西安大都荟</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>手抓羊肉按斤计价、丰俭由人，2 人点半斤到一斤就够；想控预算点"手抓双拼"（肋条+羊脖）更划算。马伟手抓西安门店营业状态时有变动，去之前先在大众点评/高德确认。</p>
+      <p>流派之别（挑羊看产地，蘸料跟着变）：<strong>宁夏盐池滩羊</strong>奶香无膻、蘸醋蒜汁（国强/老毛/马伟）；<strong>甘肃东乡手抓</strong>用东乡羯羊，蘸椒盐配生蒜、原生态；<strong>内蒙手把肉</strong>蘸韭花酱（西安馆子少，行前查）；<strong>青海开锅手抓</strong>血丝将尽即出锅、肉脆香。第一次吃从宁夏盐池滩羊入门最稳。</p>
+      <h3>2. 烤串 / 烤肉</h3>
+      <ul>
+        <li><strong>先分清两类</strong>：<strong>回坊本地烤串</strong>是清真老店/摊的小肉串——牛肉筋、羊肉串、原味筋，边烤边刷酱、收口咸香，一次烤好分盘上桌；<strong>新疆红柳大串</strong>是用去皮红柳枝穿大块肉，只撒盐、辣椒面、孜然，木香渗肉、肉块大，一串顶回坊三四串。</li>
+        <li><strong>必点</strong>：羊肉串、烤腰子/油包肝、烤板筋、烤油馍；新疆餐厅里点红柳烤肉。</li>
+        <li><strong>怎么判断好不好</strong>：一看<strong>现穿现烤</strong>（非冷冻串），二看<strong>羊油滴旺火滋滋响</strong>、肉香飘得出，三看<strong>孜然辣椒是烤到一半才撒</strong>（不是出锅才撒）。肉发柴、孜然浮表面，多是回炉或冻串。</li>
+        <li><strong>哪几家好</strong>：</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>马乐烤肉</td><td>原味筋（只放盐）、烤腰子、酱饼</td><td>约35元</td><td>麦苋街30号（回坊，16:30–23:00，需排队）</td></tr>
+          <tr><td>哈力家·西北烧烤烤串（凤城三路店）</td><td>西北烤串、烤羊肉</td><td>约65元</td><td>凤城三路（城北）</td></tr>
+          <tr><td>巴依老爷新疆美食（赛格店）</td><td>红柳烤肉、烤羊肉串、老爷家的抓饭</td><td>约63元</td><td>长安中路123号赛格国际购物中心（小寨）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>（新疆红柳大串见上面哈力家、巴依老爷两家招牌。）</p>
+      <p><strong>回坊本地小串（清真老摊，别处吃不到）</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>高家烤肉</td><td>烤肉筋、砂锅馄饨（1986 年老店）</td><td>约38–80元</td><td>大皮院5号（近回民街），营业16:00–23:00</td></tr>
+          <tr><td>文文烤肉</td><td>涮酱烤肉（甜辣口）、涮牛肚、鸡蛋醪糟</td><td>约37元</td><td>大皮院96号</td></tr>
+          <tr><td>贾三朋友烤肉</td><td>烤肉、涮牛肚</td><td>约40元</td><td>庙后街与洒金桥十字东</td></tr>
+          <tr><td>哈桑烤肉坊</td><td>烤肉（只卖烤肉+饮料）</td><td>约36元</td><td>洒金桥，营业春夏17:00–02:00 / 秋冬12:00–00:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote class="note">
+        <p>回坊本地烤的是清真小铁签肉串，以串论价、串小素面，牛肉筋、纯瘦、腰子是老三样；不供酒，只能配冰峰、酸梅汤。新疆红柳大串（大块肉、木香）去哈力家、巴依老爷，还有新疆那拉提烤肉（交大/李家村一带，老板是新疆人）。</p>
+      </blockquote>
+      <h3>3. 烤包子（samsa / 萨木萨）</h3>
+      <ul>
+        <li><strong>是什么 / 什么味</strong>：羊肉+洋葱（皮牙子）馅，面皮贴在馕坑内壁烤制，皮脆馅多汁。</li>
+        <li><strong>第一次怎么点</strong>：认准"馕坑现烤"，点一两个尝鲜、好吃再添；<strong>趁热吃，别咬太急</strong>——先掰开透口气，内馅汤汁烫嘴，凉了回炉的皮软肉柴别要。</li>
+        <li><strong>哪几家好</strong>：</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>新疆亚心烤包子</td><td>羊肉烤包子（馕坑现烤）</td><td>约37元</td><td>东门外</td></tr>
+          <tr><td>楼兰古丽·新疆拌面·清真（华阳城店）</td><td>和田烤包子、新疆拌面</td><td>约54元</td><td>长乐东路华阳城购物中心4层</td></tr>
+          <tr><td>和田食堂</td><td>烤包子（皮薄馅大）</td><td>约37元</td><td>大唐西市店（丰庆公园）</td></tr>
+          <tr><td>喀什噶尔</td><td>新疆菜（烤包子、抓饭、拌面）</td><td>约50–70元</td><td>西延路城南锦绣1层（南二环太乙路立交南）</td></tr>
+          <tr><td>牧瓦人</td><td>新疆菜（烤包子等）</td><td>约60元</td><td>长缨西路1号华东万和城购物中心4层22号</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>4. 抓饭（polo / 波糯）</h3>
+      <ul>
+        <li><strong>是什么 / 什么味</strong>：羊肉+<strong>黄萝卜</strong>+洋葱+大米，羊油焖制，米粒分明油亮、香甜不腻。</li>
+        <li><strong>第一次怎么点</strong>：配一碗酸奶或皮辣红解腻；<strong>认黄萝卜</strong>（深黄，非淡黄色普通胡萝卜），有葡萄干更正宗。饭量小点素抓饭或碎肉抓饭，能吃就上羊腿抓饭。</li>
+        <li><strong>哪几家好</strong>：</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>丝路餐厅</td><td>手抓羊肉、羊肉抓饭、红柳烤肉</td><td>约75元</td><td>雁塔西路大唐通易坊24-28号</td></tr>
+          <tr><td>西域娜依新疆菜</td><td>大盘鸡、手抓饭</td><td>约60–80元</td><td>凤城十二路店（文景路）</td></tr>
+          <tr><td>阿达西·新疆菜（西北大学店）</td><td>羊腿抓饭、烤羊肉串、新疆炒米粉</td><td>约40–60元</td><td>环城南路216号（西北大学北门）</td></tr>
+          <tr><td>楼兰古丽（连锁）</td><td>手抓饭（葡萄干）、大盘鸡</td><td>约54元</td><td>东二环立丰8层等十几家</td></tr>
+          <tr><td>新疆巴郎宴餐厅</td><td>手抓饭、拌面</td><td>约40–60元</td><td>高新区西斜七路吉祥路102号</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>5. 新疆菜正餐（大盘鸡、椒麻鸡、拌面）</h3>
+      <p>新疆菜不只有串和抓饭，坐下来吃一顿正餐认这几样：<strong>大盘鸡</strong>（鸡肉+土豆+皮带面，酱汁拌面是灵魂）、<strong>椒麻鸡</strong>（手撕凉鸡，麻香）、<strong>过油肉拌面</strong>（新疆"拉条子"，可"加面"）、<strong>馕包肉</strong>（烤馕垫底浇炖羊肉）、<strong>缸子肉</strong>（缸炖带骨羊肉+恰玛古）、<strong>架子肉/烤全羊</strong>（馕坑烤，提前订）。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>店名</th><th>招牌</th><th>人均(约)</th><th>位置</th></tr></thead>
+          <tbody>
+          <tr><td>楼兰古丽（连锁）</td><td>大盘鸡、手抓饭、烤包子、自制酸奶、新疆奶啤</td><td>约54元</td><td>东二环立丰8层/文景路汉神4层/高新唐延路等十几家</td></tr>
+          <tr><td>楼兰新疆风情餐厅</td><td>烤羊肉串、烤油包腰、大漠孜然肉、拌面</td><td>约42元</td><td>文景南路红东花园三期14号商铺</td></tr>
+          <tr><td>新疆巴郎宴餐厅</td><td>新疆家常菜、烤串、拌面</td><td>约40–60元</td><td>高新区西斜七路吉祥路102号</td></tr>
+          <tr><td>喀什噶尔</td><td>新疆菜（抓饭、拌面、烤串）</td><td>约50–70元</td><td>西延路城南锦绣1层</td></tr>
+          <tr><td>牧瓦人</td><td>新疆菜</td><td>约60元</td><td>长缨西路1号华东万和城购物中心4层22号</td></tr>
+          <tr><td>兰家尔奈斯大盘鸡</td><td>大盘鸡（回坊清真老店，锅底馕饼吸汁）</td><td>约40–60元</td><td>麦苋街96号与红埠街十字西南角</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote class="note">
+        <p>大盘鸡想专门去吃：临潼福顺祥（总店，酱香裹麻香、手工拉条子）、红川大盘鸡（临潼文化路，石子馍浸汤）是本地热门榜前二，但都在临潼；市区里尔奈斯、楼兰古丽的都稳。点大盘鸡一定要加面，汤汁拌面是精髓。</p>
+      </blockquote>
+      <h3>6. 西北其他省份（宁夏 / 青海 / 甘肃 / 内蒙古）</h3>
+      <ul>
+        <li><strong>宁夏</strong>：<strong>羊杂碎</strong>（羊心肝肚肺+面肺，红油辣子汤，清晨标配）、<strong>烩小吃</strong>（夹板+肉丸+粉丝烩）。手抓认国强、老毛、马伟（见上文手抓羊肉），羊杂以宁夏系餐厅和回坊清真馆为主。</li>
+        <li><strong>青海</strong>：<strong>酿皮</strong>（麦面洗面筋蒸制，比陕西凉皮更劲道，浇芥末蒜泥辣油，和回坊麻酱酿皮不是一回事）、<strong>手抓</strong>（"开锅手抓"血丝将尽即出锅，爽口）。西安青海馆子少，多以新疆/西北餐厅兼卖。</li>
+        <li><strong>甘肃</strong>：<strong>兰州牛肉面</strong>（"一清二白三红四绿五黄"，认现拉现煮，可点"毛细/二细/韭叶"）、<strong>浆水面</strong>（陇味酸浆手擀面，解暑）。牛肉面馆遍布全城。</li>
+        <li><strong>内蒙古</strong>：<strong>烤羊腿</strong>、<strong>手把肉</strong>（蘸韭花酱）。西安内蒙餐厅不多，多与宁夏/新疆系合并经营。</li>
+      </ul>
+      <h3>7. 新疆 / 西北点单黑话</h3>
+      <ul>
+        <li><strong>过油肉拌面 / 加面</strong>：新疆拉条子的一种，过油羊肉盖面，吃不够喊"加面"（免费或加钱续面）。</li>
+        <li><strong>皮辣红</strong>：皮牙子（洋葱）+ 辣椒 + 西红柿的凉拌菜，解腻开胃，新疆餐桌老三样。</li>
+        <li><strong>酸奶粽子</strong>：新疆酸奶浇在糯米粽子上，撒果干，酸甜解腻。</li>
+        <li><strong>卡瓦斯</strong>：蜂蜜发酵饮料，口感像啤酒但基本无酒精，新疆"土汽水"。</li>
+        <li><strong>馕包肉</strong>：烤馕垫底，上面浇炖羊肉/牛肉，馕吸汤汁。</li>
+        <li><strong>架子肉 / 烤全羊</strong>：馕坑烤的羊羔肉块（架子肉）或整羊（烤全羊），需提前订、人多点。</li>
+        <li><strong>红乌苏 / 新疆奶啤</strong>：红乌苏是新疆啤酒（"夺命大乌苏"）；奶啤是牛奶发酵出啤酒口感、基本无酒精的酸奶饮。</li>
+      </ul>
+      <h3>8. 西北菜怎么点一桌（组合建议）</h3>
+      <ul>
+        <li><strong>2 人</strong>：半斤手抓（肋条）+ 一份抓饭 + 2 个烤包子 + 2 串红柳烤肉，够吃且不剩。</li>
+        <li><strong>4 人</strong>：一斤手抓 + 大盘鸡或手抓饭 + 烤包子 4 个 + 烤串若干 + 一份皮辣红解腻。</li>
+        <li><strong>点单顺序</strong>：先点手抓（要等炖/称斤），再点烤串（现烤现上），抓饭和烤包子最后补，避免凉。</li>
+        <li><strong>配饮</strong>：砖茶或酸奶解腻；想喝点酒，新疆餐厅多不供酒，回坊一带更严，别自带猪肉类下酒菜。</li>
+      </ul>
+    </div>
+  </section>
+  <section class="chapter" id="h2-6">
+    <header class="ch-head"><svg class="sec-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7E8A99" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6l-8-3z" style="fill:none"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+      <h2>五、避坑指南</h2>
+    </header>
+    <div class="ch-body">
+      <ul>
+        <li><strong>回民街高价坑</strong>：主街小吃比支巷贵3成以上，跟着本地人排队的店走，别信门口"游客必吃""XX推荐"招牌。</li>
+        <li><strong>假biangbiang</strong>：景区门口30元以上的多是预制面，认准手工现扯、油泼现浇、配菜至少三样。</li>
+        <li><strong>掰馍规矩</strong>：自己掰、成黄豆粒大小；掰太大不入味、还显外行。厨师看馍大小就知道加多少汤。</li>
+        <li><strong>点单顺序</strong>：肉夹馍先说"肥瘦/纯瘦"、再审"加不加汁"；泡馍先定"煮法四句"再定"普通/优质"；凉皮先选"米皮/麻酱酿皮"。</li>
+        <li><strong>清真禁忌</strong>：回坊餐馆全是清真——<strong>别带猪肉进去，尤其别拿别处买的猪肉类吃食进店</strong>；递钱递物用右手；点单认准"牛、羊"字样，坊上不做猪肉菜。</li>
+        <li><strong>吃饭别贪多</strong>：一顿别同时点泡馍和臊子面，两碗汤水下肚就吃不动了。</li>
+        <li><strong>越往里越便宜</strong>：回坊从大麦市街到庙后街一带，越走价格越低。</li>
+      </ul>
+    </div>
+  </section>
+  <section class="chapter" id="h2-7">
+    <header class="ch-head"><svg class="sec-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4F83A2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" style="fill:none"/><circle cx="12" cy="9" r="2.6"/></svg>
+      <h2>六、实用信息</h2>
+    </header>
+    <div class="ch-body">
+      <ul>
+        <li><strong>人均预算参考</strong>：小吃一顿约15–30元；泡馍/面馆正餐约30–45元/人；一天"边逛边吃"约90元能吃遍核心品类；吃陕菜正餐（西安饭庄/醉长安）人均约60–100元。</li>
+        <li><strong>营业时间差异（看清再出门）</strong>：</li>
+        <li>老字号泡馍（老孙家）全天约09:00–22:00；同盛祥分两段约10:00–14:30、17:00–21:00。</li>
+        <li><strong>秦豫肉夹馍约07:00–13:30</strong>、<strong>果渊斋老米家约06:00–15:00</strong>，只开半天，别扑空。</li>
+        <li>早市（小南门、东仓门、洒金桥）<strong>约06:00–09:00</strong>，甑糕、胡辣汤、肉丸糊辣汤摊子上午卖完即止。</li>
+        <li>夜市（草场坡、龙首村、甘家寨）<strong>傍晚到凌晨</strong>，烧烤、粉蒸肉、串串主打。</li>
+        <li>子午路张记、魏家凉皮等连锁营业到深夜。</li>
+        <li><strong>点单黑话速查</strong>：</li>
+        <li>泡馍：干泡/口汤/水围城/单走，优质/普通。</li>
+        <li>肉夹馍：肥瘦/纯瘦，加汁/不加汁。</li>
+        <li>凉皮：米皮/面皮/麻酱酿皮/擀面皮。</li>
+        <li>油泼面：辣子多放点/少放辣子/多放醋。</li>
+        <li>豆腐脑：配"两餐"（豆腐脑+河南胡辣汤各半）。</li>
+        <li><strong>伴手礼（可带走）</strong>：</li>
+        <li><strong>腊牛肉</strong>：刘纪孝（约80元/斤），现场"抽真空带走"，常温约一周、冷藏两周，本地人春节都在这排。</li>
+        <li><strong>黄桂稠酒</strong>：老孙家/西安饭庄瓶装（约20–30元/瓶），酒精度极低、香甜解腻；液体需托运。</li>
+        <li><strong>水晶饼</strong>：德懋恭（约20–30元/盒），酥皮点心，送礼体面。</li>
+        <li><strong>黄桂柿子饼</strong>：临潼火晶柿子做馅，独立包装常温约10天。</li>
+        <li><strong>石子馍</strong>：约10–15元/袋，无油耐放，随身扛着当天吃最实在。</li>
+        <li><strong>真空甑糕/预包装凉皮</strong>：回民街、永兴坊的特产店有售。</li>
+        <li><strong>八大碗蒸碗礼盒</strong>：西安饭庄（约398元/盒，粉蒸肉、梅菜扣肉、小酥肉、黄焖鸡等），过年带回家蒸热即食。</li>
+      </ul>
+    </div>
+  </section>
+  <section class="chapter" id="h2-8">
+    <header class="ch-head">
+      <h2>附录：单品类速查表</h2>
+    </header>
+    <div class="ch-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>品类</th><th>是什么</th><th>回坊在哪吃</th><th>本地日常在哪吃</th><th>人均(约)</th></tr></thead>
+          <tbody>
+          <tr><td>羊肉/牛肉泡馍</td><td>掰馍回锅煮的浓汤泡馍</td><td>同盛祥、老孙家、老刘家、果渊斋老米家、老米家大雨</td><td>—</td><td>24–58元</td></tr>
+          <tr><td>小炒泡馍</td><td>生肉酸辣炒的泡馍</td><td>刘信、马洪</td><td>—</td><td>24–40元</td></tr>
+          <tr><td>肉夹馍</td><td>白吉馍夹腊汁肉</td><td>—（回坊主街多是包装货，绕开）</td><td>樊记、秦豫、子午路张记、王魁</td><td>15–22元</td></tr>
+          <tr><td>凉皮</td><td>米浆/面浆蒸成的皮子</td><td>盛志望麻酱酿皮</td><td>魏家凉皮、薛昌利大米面皮</td><td>8–15元</td></tr>
+          <tr><td>肉丸糊辣汤</td><td>牛肉丸+素菜浓汤</td><td>—</td><td>刘老虎、李唯一、邢老三、贾家</td><td>6–17元</td></tr>
+          <tr><td>油茶麻花</td><td>炒面油茶泡麻花</td><td>—</td><td>贾德祥、老乌家、早市摊</td><td>3–4元</td></tr>
+          <tr><td>豆腐脑</td><td>咸口带卤豆花</td><td>—</td><td>早市摊（配两餐）</td><td>3元左右</td></tr>
+          <tr><td>蛋菜夹馍</td><td>咸蛋黄+玫瑰咸菜夹馍</td><td>老金家</td><td>—</td><td>约10元</td></tr>
+          <tr><td>粉汤羊血</td><td>羊血豆腐酸辣汤</td><td>—</td><td>惠记（小南门）</td><td>约20元</td></tr>
+          <tr><td>葫芦头</td><td>猪大肠泡馍</td><td>—</td><td>春发生</td><td>24–40元</td></tr>
+          <tr><td>油泼面</td><td>手工扯面泼辣子</td><td>—</td><td>老白家</td><td>12–17元</td></tr>
+          <tr><td>蘸水面/软面</td><td>杨凌蘸面/户县软面</td><td>—</td><td>大车家巷、牛娃软面</td><td>15元内</td></tr>
+          <tr><td>饸饹</td><td>荞麦压面条</td><td>—</td><td>蓝田风味馆/永兴坊</td><td>8–15元</td></tr>
+          <tr><td>揪面片/三鲜煮馍</td><td>腊汁肉揪面片、汉家泡馍</td><td>—</td><td>刘记、韩记、赵西安</td><td>20–25元</td></tr>
+          <tr><td>粉蒸肉</td><td>米粉蒸肉配荷叶饼</td><td>马建山、赵家</td><td>杨家（夜宵）</td><td>约20元</td></tr>
+          <tr><td>卤汁凉粉</td><td>卤汁凉粉馍混搭</td><td>宏顺祥、老何家</td><td>—</td><td>约15元</td></tr>
+          <tr><td>镜糕/蜂蜜凉粽</td><td>江米蒸制甜点</td><td>回民街流动摊</td><td>—</td><td>5–10元</td></tr>
+          <tr><td>蒸碗</td><td>条子肉/黄焖鸡/八宝饭</td><td>—</td><td>西安饭庄、建西街</td><td>单碗10–30元</td></tr>
+          <tr><td>酸梅汤</td><td>手工熬酸梅饮</td><td>花奶奶</td><td>—</td><td>约10元</td></tr>
+          <tr><td>冰峰</td><td>本地橙味汽水</td><td>配三秦套餐</td><td>配油泼面</td><td>3–5元</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="h2-9">
+    <header class="ch-head">
+      <h2>参考来源</h2>
+    </header>
+    <div class="ch-body">
+      <ul>
+        <li>羊肉泡馍老字号对比：<a href="https://www.sina.cn/gc/article/nimysyf4310355.html" target="_blank" rel="noopener">https://www.sina.cn/gc/article/nimysyf4310355.html</a></li>
+        <li>2026本地人推荐小吃清单+避坑：<a href="https://m.163.com/dy/article/L17VG4EA0556KX13.html" target="_blank" rel="noopener">https://m.163.com/dy/article/L17VG4EA0556KX13.html</a></li>
+        <li>碳水之都必吃分类：<a href="https://www.163.com/dy/article/KKML08OS0556KEBR.html" target="_blank" rel="noopener">https://www.163.com/dy/article/KKML08OS0556KEBR.html</a></li>
+        <li>凉皮/米皮/面皮区别（知乎）：<a href="https://www.zhihu.com/question/45827565" target="_blank" rel="noopener">https://www.zhihu.com/question/45827565</a></li>
+        <li>凉皮四大流派：<a href="https://www.chinesefoodatlas.com/zh/foods/liangpi" target="_blank" rel="noopener">https://www.chinesefoodatlas.com/zh/foods/liangpi</a></li>
+        <li>本地人推荐店铺与街区：<a href="https://k.sina.cn/article_7879922979_1d5ae152306801ymk4.html" target="_blank" rel="noopener">https://k.sina.cn/article_7879922979_1d5ae152306801ymk4.html</a></li>
+        <li>biangbiang面哪家强：<a href="https://www.sina.cn/gc/article/nimqimv4327833.html" target="_blank" rel="noopener">https://www.sina.cn/gc/article/nimqimv4327833.html</a></li>
+        <li>回民街四条巷动线：<a href="https://cn.toursforfun.com/default/nid-31866.html" target="_blank" rel="noopener">https://cn.toursforfun.com/default/nid-31866.html</a></li>
+        <li>西安热门美食街区逛吃：<a href="https://travelnews.qunar.com/qa_strategy/xian-popular-food-district-guide" target="_blank" rel="noopener">https://travelnews.qunar.com/qa_strategy/xian-popular-food-district-guide</a></li>
+        <li>伴手礼清单：<a href="https://k.sina.cn/article_7857141524_1d4527714019046jwe.html" target="_blank" rel="noopener">https://k.sina.cn/article_7857141524_1d4527714019046jwe.html</a></li>
+        <li>樊记腊汁肉夹馍（携程）：<a href="https://you.ctrip.com/food/7/12095986.html" target="_blank" rel="noopener">https://you.ctrip.com/food/7/12095986.html</a></li>
+        <li>西安肉夹馍十大名店：<a href="https://www.sohu.com/a/1010248433_120104414" target="_blank" rel="noopener">https://www.sohu.com/a/1010248433_120104414</a></li>
+        <li>西安羊肉泡馍（百度百科）：<a href="https://baike.baidu.com/item/%E8%A5%BF%E5%AE%89%E7%BE%8A%E8%82%89%E6%B3%A1%E9%A6%8D/10454882" target="_blank" rel="noopener">https://baike.baidu.com/item/%E8%A5%BF%E5%AE%89%E7%BE%8A%E8%82%89%E6%B3%A1%E9%A6%8D/10454882</a></li>
+        <li>西安饭庄/老碗等陕菜（本地宝）：<a href="https://m.xa.bendibao.com/meishi/52164.shtm" target="_blank" rel="noopener">https://m.xa.bendibao.com/meishi/52164.shtm</a></li>
+        <li>小南门早市（大衛營）：<a href="https://www.davidwin.net?p=76106" target="_blank" rel="noopener">https://www.davidwin.net?p=76106</a></li>
+        <li>葫芦鸡口碑与多家店对比：<a href="https://post.smzdm.com/p/awwr5242" target="_blank" rel="noopener">https://post.smzdm.com/p/awwr5242</a></li>
+        <li>西安正宗陕菜（醉长安/老碗/长安大排档/大厨小馆，本地宝）：<a href="http://xa.bendibao.com/meishi/201559/52164.shtm" target="_blank" rel="noopener">http://xa.bendibao.com/meishi/201559/52164.shtm</a></li>
+        <li>西安葫芦鸡名店：<a href="https://www.163.com/dy/article/DGJFOI8A0522DEEN.html" target="_blank" rel="noopener">https://www.163.com/dy/article/DGJFOI8A0522DEEN.html</a></li>
+        <li>西安手抓羊肉推荐（马伟/国强/老毛，搜狐）：<a href="https://www.sohu.com/a/1097558948_123048950" target="_blank" rel="noopener">https://www.sohu.com/a/1097558948_123048950</a></li>
+        <li>宁夏国强手抓羊肉西安分店（新浪）：<a href="https://k.sina.com.cn/article_7879995991_1d5af325706801b4p2.html" target="_blank" rel="noopener">https://k.sina.com.cn/article_7879995991_1d5af325706801b4p2.html</a></li>
+        <li>老毛手抓（含光路店，新信息）：<a href="https://www.xino.net/5816181278178378504.html" target="_blank" rel="noopener">https://www.xino.net/5816181278178378504.html</a></li>
+        <li>新疆羊肉串与红柳大串知识：<a href="https://www.chinesefoodatlas.com/zh/foods/xinjiang-lamb-skewers" target="_blank" rel="noopener">https://www.chinesefoodatlas.com/zh/foods/xinjiang-lamb-skewers</a></li>
+        <li>西安烤包子人气榜（大众点评）：<a href="https://m.dianping.com/dishes/list/c17d10017658?notitlebar=1" target="_blank" rel="noopener">https://m.dianping.com/dishes/list/c17d10017658?notitlebar=1</a></li>
+        <li>丝路餐厅·新疆菜（城市惠）：<a href="https://cityhui.com/shop/21105.html" target="_blank" rel="noopener">https://cityhui.com/shop/21105.html</a></li>
+        <li>西安手抓饭人气榜（大众点评）：<a href="https://m.dianping.com/dishes/list/c17d10015553?notitlebar=1" target="_blank" rel="noopener">https://m.dianping.com/dishes/list/c17d10015553?notitlebar=1</a></li>
+        <li>肉丸胡辣汤与回坊老字号（凤凰网）：<a href="https://itravel.ifeng.com/44862065/news.shtml" target="_blank" rel="noopener">https://itravel.ifeng.com/44862065/news.shtml</a></li>
+        <li>西安肉丸胡辣汤人气榜（大众点评）：<a href="https://m.dianping.com/dishes/list/c17d10042697?notitlebar=1" target="_blank" rel="noopener">https://m.dianping.com/dishes/list/c17d10042697?notitlebar=1</a></li>
+        <li>油茶麻花与城墙边早餐：<a href="https://www.029558.com/content/detail/29228" target="_blank" rel="noopener">https://www.029558.com/content/detail/29228</a></li>
+        <li>渭南时辰包子（人民网）：<a href="http://paper.people.com.cn/zgcsb/html/2021-01/25/content_2030917.htm" target="_blank" rel="noopener">http://paper.people.com.cn/zgcsb/html/2021-01/25/content_2030917.htm</a></li>
+        <li>油泼面/三合一/蘸水面：<a href="https://www.chinesefoodatlas.com/zh/foods/youpo-noodles" target="_blank" rel="noopener">https://www.chinesefoodatlas.com/zh/foods/youpo-noodles</a></li>
+        <li>汉民四大泡馍（葫芦头/三鲜煮馍/粉汤羊血）：<a href="https://www.sohu.com/a/24665928_129690" target="_blank" rel="noopener">https://www.sohu.com/a/24665928_129690</a></li>
+        <li>大车家巷与西安夜市排名（本地宝）：<a href="http://xa.bendibao.com/tour/2024320/126085.shtm" target="_blank" rel="noopener">http://xa.bendibao.com/tour/2024320/126085.shtm</a></li>
+        <li>卤汁凉粉/粉蒸肉/蜂蜜凉粽（回民街攻略）：<a href="https://www.sohu.com/a/73402982_351145" target="_blank" rel="noopener">https://www.sohu.com/a/73402982_351145</a></li>
+        <li>西安8家苍蝇馆子：<a href="http://www.360doc.com/content/25/0801/20/39305010_1158596132.shtml" target="_blank" rel="noopener">http://www.360doc.com/content/25/0801/20/39305010_1158596132.shtml</a></li>
+        <li>西安早市地址（本地宝）：<a href="http://xa.bendibao.com/xiuxian/20221228/109158.shtm" target="_blank" rel="noopener">http://xa.bendibao.com/xiuxian/20221228/109158.shtm</a></li>
+        <li>小南门早市实拍（陕西头条）：<a href="https://toutiao.cnwest.com/data/sxtt/share/news/2023/04/11/content_2597626.html" target="_blank" rel="noopener">https://toutiao.cnwest.com/data/sxtt/share/news/2023/04/11/content_2597626.html</a></li>
+        <li>建国门老菜场微改造（三秦都市报）：<a href="https://sx.sina.cn/news/xian/2020-08-10/detail-iivhuipn7764247.d.html" target="_blank" rel="noopener">https://sx.sina.cn/news/xian/2020-08-10/detail-iivhuipn7764247.d.html</a></li>
+        <li>西安蒸碗宴席菜攻略：<a href="http://m.029558.com/content/detail/21895" target="_blank" rel="noopener">http://m.029558.com/content/detail/21895</a></li>
+        <li>西安人深夜食堂11地：<a href="https://www.sohu.com/a/246575018_348972" target="_blank" rel="noopener">https://www.sohu.com/a/246575018_348972</a></li>
+        <li>莲花餐饮（陕南菜，城市惠）：<a href="https://cityhui.com/shop/21080.html" target="_blank" rel="noopener">https://cityhui.com/shop/21080.html</a></li>
+        <li>德发长饺子宴（陕西档案信息网）：<a href="http://daj.shaanxi.gov.cn/Article/View?id=4060" target="_blank" rel="noopener">http://daj.shaanxi.gov.cn/Article/View?id=4060</a></li>
+        <li>西安烤鸭店（百度百科）：<a href="https://baike.baidu.com/item/%E8%A5%BF%E5%AE%89%E7%83%A4%E9%B8%AD%E5%BA%97/64113707" target="_blank" rel="noopener">https://baike.baidu.com/item/%E8%A5%BF%E5%AE%89%E7%83%A4%E9%B8%AD%E5%BA%97/64113707</a></li>
+        <li>唐猫庭院·千年陕菜（携程）：<a href="https://you.ctrip.com/food/7/63477455.html" target="_blank" rel="noopener">https://you.ctrip.com/food/7/63477455.html</a></li>
+        <li>袁家村关中印象体验地（城市惠）：<a href="https://cityhui.com/shop/21091.html" target="_blank" rel="noopener">https://cityhui.com/shop/21091.html</a></li>
+        <li>遇见长安（携程）：<a href="https://you.ctrip.com/food/xian7/136190220.html" target="_blank" rel="noopener">https://you.ctrip.com/food/xian7/136190220.html</a></li>
+        <li>楼兰古丽新疆菜（城市惠）：<a href="https://cityhui.com/shop/21111.html" target="_blank" rel="noopener">https://cityhui.com/shop/21111.html</a></li>
+        <li>楼兰新疆风情餐厅（城市惠）：<a href="https://cityhui.com/shop/21110.html" target="_blank" rel="noopener">https://cityhui.com/shop/21110.html</a></li>
+        <li>大盘鸡热门榜（新浪）：<a href="https://www.sina.cn/gc/article/nimqimv4327425.html" target="_blank" rel="noopener">https://www.sina.cn/gc/article/nimqimv4327425.html</a></li>
+        <li>手抓羊肉流派与蘸料（新浪）：<a href="https://www.sina.cn/gc/article/ninqxuv7826751.html" target="_blank" rel="noopener">https://www.sina.cn/gc/article/ninqxuv7826751.html</a></li>
+        <li>西安烤肉攻略（搜狐）：<a href="https://www.sohu.com/a/69334364_129690" target="_blank" rel="noopener">https://www.sohu.com/a/69334364_129690</a></li>
+        <li>西安烤串排名（品牌100）：<a href="https://www.cnpp100.com/xian/kaochuan" target="_blank" rel="noopener">https://www.cnpp100.com/xian/kaochuan</a></li>
+        <li>西安十大老字号（买购）：<a href="https://m.maigoo.com/top/399662.html" target="_blank" rel="noopener">https://m.maigoo.com/top/399662.html</a></li>
+        <li>新疆菜（百度百科）：<a href="https://baike.baidu.com/item/%E6%96%B0%E7%96%86%E8%8F%9C/2340068" target="_blank" rel="noopener">https://baike.baidu.com/item/%E6%96%B0%E7%96%86%E8%8F%9C/2340068</a></li>
+        <li>新疆巴扎烤包子（澎湃）：<a href="https://m.thepaper.cn/newsDetail_forward_33137286" target="_blank" rel="noopener">https://m.thepaper.cn/newsDetail_forward_33137286</a></li>
+        <li>高家烤肉地址电话营业时间（西安旅游网）：<a href="https://www.tang.org.cn/5353.html" target="_blank" rel="noopener">https://www.tang.org.cn/5353.html</a></li>
+        <li>文文/高家/哈桑烤肉地址（城市惠·西安烤串榜）：<a href="https://cityhui.com/shop/21298.html" target="_blank" rel="noopener">https://cityhui.com/shop/21298.html</a></li>
+        <li>兰家尔奈斯大盘鸡（大众点评）：<a href="https://www.dianping.com/shop/20843826" target="_blank" rel="noopener">https://www.dianping.com/shop/20843826</a></li>
+        <li>兰家尔奈斯大盘鸡（Trip.com）：<a href="https://hk.trip.com/restaurant/china/xi-an/detail/ernaisi-big-plate-chicken-15269560" target="_blank" rel="noopener">https://hk.trip.com/restaurant/china/xi-an/detail/ernaisi-big-plate-chicken-15269560</a></li>
+        <li>牧瓦人（城市惠·西安新疆菜馆）：<a href="https://cityhui.com/shop/21107.html" target="_blank" rel="noopener">https://cityhui.com/shop/21107.html</a></li>
+        <li>西安新疆菜馆排名（城市惠）：<a href="https://cityhui.com/xian/xinjiangcaiguan" target="_blank" rel="noopener">https://cityhui.com/xian/xinjiangcaiguan</a></li>
+        <li>盐池羊肉·小魏手抓（大众点评）：<a href="http://m.dianping.com/shop/3042847" target="_blank" rel="noopener">http://m.dianping.com/shop/3042847</a></li>
+        <li>盐池羊肉·小魏手抓（Trip.com）：<a href="https://hk.trip.com/restaurant/china/xi-an/detail/yan-chi-yang-rou-25976791" target="_blank" rel="noopener">https://hk.trip.com/restaurant/china/xi-an/detail/yan-chi-yang-rou-25976791</a></li>
+      </ul>
+      <blockquote class="note">
+        <p>说明：价格为区间并标注"约"，随季节与店铺调整；店名、位置经公开攻略与点评交叉核实，营业状态建议行前再查一次地图；城中村类街区（吉祥村、沙井村等）已列入改造范围，去前务必核对现状。</p>
+      </blockquote>
+    </div>
+  </section>
+  </main>
+  <footer>价格均为约数、随季节浮动；营业状态行前再查一次地图。祝在西安吃得尽兴。</footer>
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  links.forEach(function(a){ map[a.dataset.target] = a; });
+  var secs = links.map(function(a){ return document.getElementById(a.dataset.target); });
+  function onScroll(){
+    var pos = window.scrollY + 120, current = null;
+    secs.forEach(function(s){ if(s && s.offsetTop <= pos) current = s.id; });
+    links.forEach(function(a){ a.classList.toggle('active', a.dataset.target === current); });
+    if(current && map[current]){
+      var a = map[current];
+      if(a.offsetLeft < a.parentElement.scrollLeft || a.offsetLeft + a.offsetWidth > a.parentElement.scrollLeft + a.parentElement.clientWidth){
+        a.parentElement.scrollLeft = a.offsetLeft - 12;
+      }
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
