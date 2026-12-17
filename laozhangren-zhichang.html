@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老丈人传给女婿的职场忠告 · 口播内容整理</title>
+<style>
+:root{
+  --ink:#1b1813;
+  --ink-2:#2a251c;
+  --paper:#f3ecdc;
+  --paper-2:#ece2cc;
+  --bronze:#9c6b2e;
+  --bronze-deep:#7c501f;
+  --bronze-soft:#b9904f;
+  --gold:#c9a25b;
+  --text:#332d23;
+  --muted:#6f6450;
+  --faint:#94876f;
+  --line:#d8cbb0;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+/* 纸质底纹：极淡的纤维点，纯CSS零依赖 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(124,80,31,.04) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(27,24,19,.035) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 40% 80%, rgba(124,80,31,.03) 0 1px, transparent 1.5px);
+  background-size:120px 120px,90px 90px,150px 150px;
+}
+/* 阅读进度条 */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--bronze-deep),var(--gold));}
+/* 章节导航 */
+.chapter-nav{
+  position:fixed;top:50%;right:28px;transform:translateY(-50%);z-index:40;
+  display:flex;flex-direction:column;gap:10px;
+}
+.chapter-nav a{
+  display:flex;align-items:center;gap:8px;justify-content:flex-end;
+  text-decoration:none;color:var(--faint);font-size:13px;letter-spacing:.15em;
+  transition:color .25s ease;
+}
+.chapter-nav .nav-deco{
+  font-family:var(--serif);font-size:15px;color:var(--bronze-soft);
+  width:24px;height:24px;line-height:22px;text-align:center;
+  border:1px solid var(--line);border-radius:50%;
+  background:rgba(243,236,220,.85);
+  transition:all .25s ease;
+}
+.chapter-nav a:hover{color:var(--bronze-deep)}
+.chapter-nav a:hover .nav-deco{border-color:var(--bronze);color:var(--bronze-deep)}
+.chapter-nav a.active{color:var(--bronze-deep)}
+.chapter-nav a.active .nav-deco{background:var(--bronze-deep);border-color:var(--bronze-deep);color:var(--paper)}
+.chapter-nav a .nav-label{opacity:0;transform:translateX(6px);transition:all .25s ease;white-space:nowrap}
+.chapter-nav a:hover .nav-label,.chapter-nav a.active .nav-label{opacity:1;transform:none}
+
+.wrap{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:0 28px 120px}
+
+/* 刊头 */
+.masthead{padding:88px 0 56px;text-align:center;position:relative}
+.kicker{
+  font-family:var(--serif);font-size:14px;letter-spacing:.5em;color:var(--bronze);
+  margin-bottom:26px;text-indent:.5em;
+}
+.kicker::before,.kicker::after{content:"";display:inline-block;width:34px;height:1px;
+  background:var(--bronze-soft);vertical-align:middle;margin:0 18px}
+h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(30px,6.4vw,46px);line-height:1.45;color:var(--ink);
+  letter-spacing:.06em;margin-bottom:34px;
+}
+.seal{
+  display:inline-block;font-family:var(--serif);color:#f3ecdc;
+  background:var(--bronze-deep);font-size:15px;letter-spacing:.3em;text-indent:.3em;
+  padding:8px 14px 8px 17px;border-radius:3px;
+  box-shadow:0 2px 10px rgba(124,80,31,.25);
+}
+.masthead-rule{width:100%;height:1px;background:var(--line);margin:44px 0 0;position:relative}
+.masthead-rule::after{content:"";position:absolute;left:50%;top:-3px;transform:translateX(-50%);
+  width:7px;height:7px;background:var(--gold);border-radius:50%;
+  box-shadow:0 0 0 4px var(--paper)}
+
+/* 引子 */
+.lead{
+  font-family:var(--serif);font-size:clamp(16px,2.4vw,19px);line-height:2.1;
+  color:var(--ink-2);text-align:justify;
+  padding:8px 6px 0;border-left:3px solid var(--gold);
+  margin:0 0 10px;
+}
+
+/* 章节 */
+.chapter{padding:64px 0 8px;scroll-margin-top:24px}
+.ch-head{display:flex;align-items:baseline;gap:18px;margin-bottom:30px;
+  border-bottom:1px solid var(--line);padding-bottom:20px}
+.ch-num{
+  font-family:var(--serif);font-size:clamp(40px,8vw,60px);font-weight:700;
+  color:transparent;-webkit-text-stroke:1.5px var(--bronze-soft);
+  line-height:1;flex:none;user-select:none;
+}
+.ch-head h2{
+  font-family:var(--serif);font-size:clamp(21px,4.2vw,28px);font-weight:700;
+  color:var(--ink);letter-spacing:.05em;line-height:1.5;
+}
+.chapter p{margin-bottom:24px;text-align:justify}
+/* 口播原话：引文块 */
+.yuanhua{
+  position:relative;background:var(--paper-2);
+  border:1px solid var(--line);border-left:4px solid var(--bronze);
+  border-radius:4px;padding:26px 30px 24px;margin-bottom:28px;
+}
+.yuanhua::before{
+  content:"「";position:absolute;top:-2px;left:12px;
+  font-family:var(--serif);font-size:52px;color:var(--gold);opacity:.55;line-height:1.4;
+}
+.yuanhua p{
+  font-family:var(--serif);font-size:clamp(17px,2.8vw,20px);line-height:2.05;
+  color:var(--ink);margin:0;letter-spacing:.02em;
+}
+/* 点评/阐释段 */
+.dianping{color:var(--text)}
+.dianping:first-letter{font-family:var(--serif)}
+
+/* 回首页 */
+.back{
+  display:inline-block;margin-top:48px;text-decoration:none;
+  color:var(--bronze-deep);font-size:14px;letter-spacing:.2em;
+  border-bottom:1px solid transparent;transition:border-color .25s;
+}
+.back:hover{border-bottom-color:var(--bronze-deep)}
+
+/* 来源 */
+.source{
+  margin-top:72px;padding-top:28px;border-top:1px solid var(--line);
+  font-size:13.5px;color:var(--muted);line-height:1.9;text-align:center;
+}
+.source .src-inner{max-width:560px;margin:0 auto}
+
+@media (max-width:860px){
+  .chapter-nav{display:none}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:0 20px 80px}
+  .masthead{padding:56px 0 40px}
+  .kicker::before,.kicker::after{width:20px;margin:0 10px}
+  .chapter{padding:48px 0 4px}
+  .ch-head{gap:14px}
+  .yuanhua{padding:22px 20px 18px}
+  .yuanhua::before{font-size:40px;left:8px;top:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="chapter-nav" aria-label="章节导航">
+        <a href="#c1"><span class="nav-deco">壹</span>谦虚</a>
+        <a href="#c2"><span class="nav-deco">贰</span>慎言</a>
+        <a href="#c3"><span class="nav-deco">叁</span>戒怒</a>
+        <a href="#c4"><span class="nav-deco">肆</span>藏锋</a>
+        <a href="#c5"><span class="nav-deco">伍</span>稳行</a>
+        <a href="#c6"><span class="nav-deco">陆</span>架子</a>
+        <a href="#c7"><span class="nav-deco">终</span>结语</a>
+</nav>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">老丈人的六句话</div>
+    <h1>老丈人传给女婿的职场忠告</h1>
+    <span class="seal">慎言 · 藏锋 · 知止</span>
+    <div class="masthead-rule"></div>
+  </header>
+
+  <p class="lead">&quot;我爸还让我转告你几句话，他说是有关你工作上的事项，你拿着笔记本记一下吧。&quot;——有个深谙人情世故的老丈人究竟有多吃香？女婿被安排下基层锻炼，妻子担心丈夫得意忘形，刻意打电话过来，把老丈人沉淀几十年的处事忠告，一条一条转述给他。</p>
+
+      <section class="chapter" id="c1">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">壹</span>
+          <h2>第一条　不要自恃才高，对老同事要谦虚</h2>
+        </header>
+          <blockquote class="yuanhua">
+            <span class="yh-mark" aria-hidden="true"></span>
+            <p>在下面工作，第一：不要自恃才高，要谦虚，特别是对待老同事，不管官大还是官小，一定要谦虚。</p>
+          </blockquote>
+          <p class="dianping">这第一条就精准戳中了年轻干部最容易栽的跟头。很多有学历、有能力的年轻人，刚下基层最容易犯的错，就是骨子里看不起资历老、能力平平的老同事，觉得自己懂业务、有想法、高人一等。可老丈人看透了官场的本质：位置从来不是只靠能力坐的，资历、人脉、口碑，样样都能决定你的去路。你看不起的老头子，或许没本事提拔你，但绝对有本事拖住你。保持谦虚不是懦弱，是先站稳脚跟再谈往前走。</p>
+      </section>
+
+      <section class="chapter" id="c2">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">贰</span>
+          <h2>第二条　要少说话</h2>
+        </header>
+          <blockquote class="yuanhua">
+            <span class="yh-mark" aria-hidden="true"></span>
+            <p>第二，要少说话。俗话说，男人沉默是金。可是做不到沉默，那就不是金了，那是闷。你要是不说话，别人就不知道你心里是怎么想的，也不知道你有多大的本事；但是你只要说话了，特别是话一多，别人就知道你心里咋想的，也知道你有多大的本事了，这样你就没有权威了。</p>
+          </blockquote>
+          <p class="dianping">这第二条的核心，不是让人闭口不言，而是提醒他：话说的越多，暴露的信息就越多。普通人以为多说话、多表现才能被领导看见，可真正的官场逻辑是——你话越多，底牌露得越快；一旦被人摸透了深浅，你就失去了威慑力，没人会敬畏你。所以真正的慎言，不是故作深沉，而是想清楚再说、说到点子上，不该表态时不抢话，该承担责任时也不沉默。</p>
+      </section>
+
+      <section class="chapter" id="c3">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">叁</span>
+          <h2>第三条　职场里最没用的就是情绪</h2>
+        </header>
+          <blockquote class="yuanhua">
+            <span class="yh-mark" aria-hidden="true"></span>
+            <p>一般人都不要轻易发作，特别是不能跟人吵架。说得对的要听，说得不对的也要听。不要和人产生矛盾，不要和人有对立，特别是当领导，更不能对立。第三条：职场里最没用的就是情绪，尤其是面对批评。哪怕对方说的不对，甚至是故意刁难，你当场翻脸、顶嘴辩解，赢了道理，也输了格局。在旁人眼里，你就是沉不住气、不成熟、扛不住事。这个标签一旦贴上，比做错十件事都难撕。</p>
+          </blockquote>
+          <p class="dianping">一个人真正的成熟，不是从此没有脾气，而是再有脾气，也知道什么时候不能由着它。</p>
+      </section>
+
+      <section class="chapter" id="c4">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">肆</span>
+          <h2>第四条　不要好为人师</h2>
+        </header>
+          <blockquote class="yuanhua">
+            <span class="yh-mark" aria-hidden="true"></span>
+            <p>第四，不要好为人师，处处显得你比别人高明、显得你懂得多。不可以经常去指导别人的错误。尤其重要的是，千万不能在公共场合去指出别人说话的毛病，连别人说的错别字也不能去指出来。</p>
+          </blockquote>
+          <p class="dianping">这第四条戳中了太多心直口快的年轻人：总觉得自己发现了问题，指出来是负责任，却忘了人性里最扎心的真相——人人都爱面子，当众拆台，比骂他一顿还伤人。哪怕你说得全是对的，对方嘴上不说，心里也会记恨你，转头就会给你穿小鞋。所以，看破不说破，给别人留体面，就是给自己留后路。</p>
+      </section>
+
+      <section class="chapter" id="c5">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">伍</span>
+          <h2>第五条　镀金期不要犯错</h2>
+        </header>
+          <blockquote class="yuanhua">
+            <span class="yh-mark" aria-hidden="true"></span>
+            <p>我爸说了：年轻干部送到下面，就是去镀金了。镀金最关键的是什么？就是不要去犯错。只要你不犯错，好好镀金，就一定没有问题；但是只要你犯了错误，别说是镀金了，就算是镀头，你也镀不上。</p>
+          </blockquote>
+          <p class="dianping">这第五条才是老丈人真正想要告诉女婿的保命心法。很多年轻人刚入职，总想着干出成绩来证明自己，觉得多做事、多出彩才能被提拔；可在老丈人这种老江湖眼里，恰恰相反：镀金期做对十件事，功劳是集体的；做错一件事，错全是自己的。仕途这条路，走得快不重要，走得稳才重要。只是年少气盛的他，根本没把老丈人的叮嘱听进去，没过几天就因为看不惯某些人的做法，得罪了人。</p>
+      </section>
+
+      <section class="chapter" id="c6">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">陆</span>
+          <h2>当了领导，要有架子</h2>
+        </header>
+          <blockquote class="yuanhua">
+            <span class="yh-mark" aria-hidden="true"></span>
+            <p>我做了这么多年领导，有些经验要传授给你：说&quot;领导要没有架子&quot;，这是不对的，领导得有架子。平易近人当不了领导。你是老百姓，你可以开玩笑，看谁都可以开玩笑、看谁都可以拍肩膀；可是你当了领导，你还能看着谁都开玩笑、看着谁都拍肩膀？那肯定不行。</p>
+          </blockquote>
+          <p class="dianping">如果说之前教他的是如何少树敌，那现在教的就是如何进入角色。老丈人这里说的架子，不是盛气凌人，而是明白职位变了，言行和边界也要跟着变。如果还像过去一样随性，别人未必会把你当回事。这句话颠覆了很多普通人的认知：我们总觉得好领导就该和蔼可亲、没一点架子；可老丈人一句话点透了本质——身份不同，规则就不同。当普通人，随和是优点；当领导，随和就是软肋。你和下属没边界，时间久了没人会怕你，你的威严就会荡然无存。所谓的架子，从来不是耍威风，而是主动拉开身份距离，建立岗位该有的边界感。有边界才有敬畏，有敬畏才有执行力。</p>
+          <p class="dianping">你这样稀里糊涂的，人家就不怕你。需要你的威严。这个&quot;威&quot;，就是和普通人在一起，你不拉开一定距离。你过去那些亲戚朋友、街坊邻居、同学，他们就什么事都来找你。你给不给他们办？办吧——不办，他们就恨你、骂你。老丈人这番话点破了人际关系里最难处理的一件事：关系越没有边界，别人越容易觉得找你办事理所应当；而主动拉开距离，就是提前过滤掉这些无效人情。看似疏远了关系，实则是守住了原则、保护了自己，也避免了日后的反目成仇。</p>
+          <p class="dianping">但是你要拉开了距离，虽说他们嘴上会说&quot;你端架子、忘本&quot;，好像不像过去那么亲切，他们就有一些怨气，很多事情他们就不找你了。所以你看，很多当官的都有架子。当官的架子从来不是给别人看的，是给自己穿的保护甲。被人说几句冷漠，总比最后里外不是人强。这不是世故，而是成年人的清醒：与其讨好所有人，不如守住自己的底线和前程。</p>
+          <p class="dianping">当领导要懂得避让，就是我们常说的&quot;要学会绕着道走&quot;。明知道前面（有坑），踩上去就炸得粉身碎骨——你绕过去。听见了吗？——听见了。</p>
+      </section>
+
+      <section class="chapter" id="c7">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">终</span>
+          <h2>结语</h2>
+        </header>
+          <blockquote class="yuanhua">
+            <span class="yh-mark" aria-hidden="true"></span>
+            <p>这哪里是简单的职场说教？分明是老一辈用半生教训换来的护身之道。他把自己踩过的坑，提前标在女婿前行的路上：谦虚能让人少树敌，慎言能让人少暴露，克制能让人少冲动，分寸能让人少纠缠，风险意识能让人走得更远。不过，长辈只能教你避坑，不能替你走路。真正的成熟，是懂世故而不圆滑，知进退而不忘担当。最后，祝大家处事通透。我是&quot;懂人情&quot;，我们下期见。</p>
+          </blockquote>
+      </section>
+
+  <a class="back" href="index.html">← 返回首页</a>
+
+  <footer class="source">
+    <div class="src-inner">内容来自 B 站视频《老丈人传给女婿的职场忠告，看懂少走十年弯路！》，本文为口播内容整理。</div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  var links=[].slice.call(document.querySelectorAll('.chapter-nav a'));
+  var secs=[].slice.call(document.querySelectorAll('.chapter'));
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    var cur=0;
+    for(var i=0;i<secs.length;i++){
+      if(secs[i].getBoundingClientRect().top<window.innerHeight*0.4) cur=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
