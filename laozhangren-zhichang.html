@@ -70,25 +70,20 @@ body::before{
 .wrap{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:0 28px 120px}
 
 /* 刊头 */
-.masthead{padding:88px 0 56px;text-align:center;position:relative}
-.kicker{
-  font-family:var(--serif);font-size:14px;letter-spacing:.5em;color:var(--bronze);
-  margin-bottom:26px;text-indent:.5em;
-}
-.kicker::before,.kicker::after{content:"";display:inline-block;width:34px;height:1px;
-  background:var(--bronze-soft);vertical-align:middle;margin:0 18px}
+.masthead{padding:80px 0 52px;text-align:center;position:relative}
 h1{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;
+  column-gap:clamp(10px,3.2vw,26px);row-gap:6px;
   font-family:var(--serif);font-weight:700;
-  font-size:clamp(30px,6.4vw,46px);line-height:1.45;color:var(--ink);
-  letter-spacing:.06em;margin-bottom:34px;
+  font-size:clamp(28px,8.5vw,58px);line-height:1.3;color:var(--ink);
+  margin-bottom:40px;
 }
-.seal{
-  display:inline-block;font-family:var(--serif);color:#f3ecdc;
-  background:var(--bronze-deep);font-size:15px;letter-spacing:.3em;text-indent:.3em;
-  padding:8px 14px 8px 17px;border-radius:3px;
-  box-shadow:0 2px 10px rgba(124,80,31,.25);
+h1 .h-word{letter-spacing:.18em;padding-left:.18em}
+h1 .h-dot{
+  font-size:.62em;font-weight:400;color:var(--bronze-soft);
+  line-height:1;transform:translateY(-.08em);
 }
-.masthead-rule{width:100%;height:1px;background:var(--line);margin:44px 0 0;position:relative}
+.masthead-rule{width:100%;height:1px;background:var(--line);margin:8px 0 0;position:relative}
 .masthead-rule::after{content:"";position:absolute;left:50%;top:-3px;transform:translateX(-50%);
   width:7px;height:7px;background:var(--gold);border-radius:50%;
   box-shadow:0 0 0 4px var(--paper)}
@@ -154,8 +149,8 @@ h1{
 @media (max-width:480px){
   body{font-size:16px}
   .wrap{padding:0 20px 80px}
-  .masthead{padding:56px 0 40px}
-  .kicker::before,.kicker::after{width:20px;margin:0 10px}
+  .masthead{padding:52px 0 38px}
+  h1{font-size:8.5vw;column-gap:3.2vw}
   .chapter{padding:48px 0 4px}
   .ch-head{gap:14px}
   .yuanhua{padding:22px 20px 18px}
@@ -183,9 +178,7 @@ h1{
 <div class="wrap">
 
   <header class="masthead">
-    <div class="kicker">老丈人的六句话</div>
-    <h1>老丈人传给女婿的职场忠告</h1>
-    <span class="seal">慎言 · 藏锋 · 知止</span>
+    <h1 aria-label="慎言 · 藏锋 · 知止"><span class="h-word">慎言</span><span class="h-dot" aria-hidden="true">·</span><span class="h-word">藏锋</span><span class="h-dot" aria-hidden="true">·</span><span class="h-word">知止</span></h1>
     <div class="masthead-rule"></div>
   </header>
 
